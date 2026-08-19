@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "last30days-vendored": {
+      "source": {
+        "source": "directory",
+        "path": "${CLAUDE_PROJECT_DIR}/.claude/plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "last30days@last30days-vendored": true
+  }
+}
