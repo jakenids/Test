@@ -356,9 +356,9 @@
   <section class="filmband">
     <div class="film">
       <video
-        src="turtle-to-sea.mp4"
+        data-src="turtle-to-sea.mp4"
         poster="images/video-poster.webp"
-        autoplay muted loop playsinline preload="metadata"
+        autoplay muted loop playsinline preload="none"
         aria-label="A hatchling crawling down the sand and into the sea"></video>
     </div>
   </section>
@@ -475,7 +475,7 @@
   </div></section>
 
   <section class="filmband"><div class="film">
-    <video src="release-run.mp4" poster="images/poster-release.webp"
+    <video data-src="release-run.mp4" poster="images/poster-release.webp"
            autoplay muted loop playsinline preload="none"
            aria-label="Dozens of hatchlings crossing the sand towards the sea"></video>
   </div></section>
@@ -514,7 +514,7 @@
     </div>
 
     <div class="filmtall rv">
-      <video src="first-crawl.mp4" poster="images/poster-crawl.webp"
+      <video data-src="first-crawl.mp4" poster="images/poster-crawl.webp"
         autoplay muted loop playsinline preload="none"
         aria-label="Two hatchlings crawling across the sand"></video>
     </div>
@@ -665,7 +665,7 @@
   <section class="band band-deep"><div class="wrap">
     <div class="feedwrap">
       <div class="feedcol rv">
-        <p class="lede" style="max-width:40ch;margin-bottom:20px">Updates come straight from the project's Facebook page, so whatever is posted there appears here automatically. Nothing to keep in two places.</p>
+        <p class="lede" style="max-width:min(40ch,100%);margin-bottom:20px">Updates come straight from the project's Facebook page, so whatever is posted there appears here automatically. Nothing to keep in two places.</p>
         <a href="https://www.facebook.com/tortugasdeisladamas/" target="_blank" rel="noopener" class="btn btn-solid">Open on Facebook <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
         <p class="note" style="margin-top:22px">If the feed below stays blank, an ad blocker or private-browsing mode is blocking Facebook. The button above always works.</p>
       </div>
@@ -1141,6 +1141,42 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
+<script>
+/* ---------- videos load when they are nearly on screen ----------
+   All three sat in the page at once, and autoplay overrides preload="none",
+   so opening the home page pulled 3MB of video down before a visitor had
+   scrolled anywhere near it. Holding the source back until each one is close
+   to the viewport costs nothing on screen: autoplay is still on the element,
+   so the video starts on its own the moment it arrives. */
+(function(){
+  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  if(!vids.length) return;
+
+  function load(v){
+    if(v.dataset.started) return;
+    v.dataset.started = '1';
+    v.src = v.getAttribute('data-src');
+    /* autoplay handles this by itself; the explicit play() is for browsers
+       that have already decided the element was not going to play */
+    var pr = v.play();
+    if(pr && pr.catch) pr.catch(function(){});
+  }
+
+  /* a video on a hidden page has no box, so it never intersects until that
+     page is opened -- which is exactly when it should start loading */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ load(en.target); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'300px'});
+    vids.forEach(function(v){ io.observe(v); });
+  } else {
+    vids.forEach(load);
+  }
+})();
+</script>
+
 <script>
 (function(){
   var frames = [].slice.call(document.querySelectorAll('.dashframe'));

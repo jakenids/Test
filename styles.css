@@ -537,11 +537,11 @@ header.stuck{
 .feedcol{display:grid;justify-items:start}
 .feedbox{
   border:1px solid var(--glass-edge);border-radius:20px;overflow:hidden;
-  box-shadow:var(--glass-shadow);background:#fff;width:500px;max-width:100%;min-height:400px;
+  box-shadow:var(--glass-shadow);background:#fff;width:100%;max-width:500px;min-height:400px;
 }
 .feedbox iframe{display:block;width:100%;border:0}
 @media(max-width:1024px){
-  .feedwrap{grid-template-columns:1fr;gap:30px;justify-items:center}
+  .feedwrap{grid-template-columns:minmax(0,1fr);gap:30px;justify-items:center}
   .feedcol{justify-items:center;text-align:center}
 }
 /* news */
@@ -780,6 +780,26 @@ footer{background:rgba(0,17,39,.55);backdrop-filter:var(--glass-blur);-webkit-ba
   .socials{justify-content:flex-start}
   .post{grid-template-columns:1fr;gap:8px}
   .season{grid-template-columns:repeat(6,1fr);gap:10px}
+}
+
+/* ---------- touch devices ----------
+   Three things a pointer never notices: iOS zooms the whole page in when a
+   field smaller than 16px is tapped, a 15px-tall link is hard to hit, and a
+   caption that carries real information should not be the size of a tick
+   label. Decorative type (eyebrows, species tags, the season scale) keeps
+   its size on purpose. */
+@media(max-width:1024px){
+  /* 16px exactly: below that, Safari zooms on focus and never zooms back */
+  .field input,.field textarea,.field select,.sub input{font-size:16px}
+
+  /* links that stand on their own, rather than sitting inside a sentence */
+  .tile p a,.tlink,.dashlink a,.dashfall a{
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+
+  /* captions that carry the meaning of the number above them */
+  .field label{font-size:.76rem;letter-spacing:.13em}
+  .stat span{font-size:.75rem;letter-spacing:.1em;max-width:15ch}
 }
 @media(max-width:560px){
   .species,.tiles,.cards{grid-template-columns:1fr}
