@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damas Tortugas — nesting record</title>
+<style>
+  html,body{margin:0;padding:0;background:transparent;}
+  #root{min-height:0}
+  /* neutralise the component's own full-viewport minimum, which cannot work
+     inside a frame that is sized to its content */
+  #root > div{min-height:0 !important}
+</style>
+
+<!-- The JSX compiler. Everything else is imported as ES modules below,
+     which is how Recharts 2.x is actually distributed: it no longer ships
+     the old browser bundle, which is why the earlier version failed. -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+
+<script>
+/* Every stage is run by hand and reported, so a failure names itself
+   instead of leaving a blank panel. */
+window.__steps = [];
+function step(name, ok, detail) {
+  window.__steps.push((ok ? "OK   " : "FAIL ") + name + (detail ? "  —  " + detail : ""));
+}
+function showSteps(extra) {
+  var r = document.getElementById("root");
+  if (!r || r.firstChild) return;
+  r.innerHTML =
+    '<div style="max-width:680px;margin:60px auto;padding:24px;border:1px solid #22454F;' +
+    'border-radius:16px;color:#8FB6B8;font:14px/1.7 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">' +
+    '<b style="color:#E7F1EE;font-size:16px">The charts did not start.</b>' +
+    '<pre style="margin:16px 0 0;white-space:pre-wrap;font:12px/1.6 ui-monospace,Menlo,monospace;color:#8FB6B8">' +
+    window.__steps.join("\n") + (extra ? "\n\n" + extra : "") + '</pre>' +
+    '<p style="margin-top:16px">Send this screen to Claude and it can be fixed exactly.</p></div>';
+}
+window.addEventListener("error", function (e) { showSteps("error: " + (e.message || e)); });
+window.addEventListener("unhandledrejection", function (e) {
+  showSteps("rejected: " + ((e.reason && e.reason.message) || e.reason));
+});
+
+window.addEventListener("DOMContentLoaded", function () {
+  boot();
+});
+
+async function boot() {
+  step("Babel loaded", !!window.Babel, window.Babel ? "" : "unpkg unreachable?");
+  if (!window.Babel) return showSteps();
+
+  try { await import("https://esm.sh/react@18.3.1"); step("react module", true); }
+  catch (e) { step("react module", false, e.message); return showSteps(); }
+
+  try { await import("https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1"); step("react-dom module", true); }
+  catch (e) { step("react-dom module", false, e.message); return showSteps(); }
+
+  try { await import("https://esm.sh/recharts@2.12.7?deps=react@18.3.1,react-dom@18.3.1"); step("recharts module", true); }
+  catch (e) { step("recharts module", false, e.message); return showSteps(); }
+
+  var src = document.getElementById("dashSrc").textContent;
+  var REACT = "https://esm.sh/react@18.3.1";
+
+  /* Babel's react preset emits `import ... from "react/jsx-runtime"` by
+     default. That is a bare package name, which a browser cannot resolve
+     without a bundler, so point it at a real URL instead. */
+  function compile(mode) {
+    if (mode === "automatic") {
+      return Babel.transform(src, {
+        sourceType: "module",
+        presets: [["react", { runtime: "automatic", importSource: REACT }]]
+      }).code;
+    }
+    /* Fallback: the older transform, which needs React itself in scope. */
+    return Babel.transform('import React from "' + REACT + '";\n' + src, {
+      sourceType: "module",
+      presets: [["react", { runtime: "classic" }]]
+    }).code;
+  }
+
+  async function run(mode) {
+    var code = compile(mode);
+    var url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+    await import(url);
+    return code.length;
+  }
+
+  try {
+    var n = await run("automatic");
+    step("compiled and rendered", true, n + " chars");
+  } catch (e) {
+    step("modern JSX transform", false, e.message);
+    try {
+      var n2 = await run("classic");
+      step("older JSX transform", true, n2 + " chars");
+    } catch (e2) {
+      step("older JSX transform", false, e2.message);
+      return showSteps();
+    }
+  }
+
+  setTimeout(function () { showSteps("compiled and ran, but nothing was drawn"); }, 1500);
+}
+</script>
+
+
+<script src="es.js"></script>
+<script>
+/* The chart page is its own document, so it listens for the language chosen
+   on the main site and swaps its own labels to match. */
+window.__lang = "en";
+window.__CHART_ES = {
+  "Nesting beach and surf zone monitoring": "Monitoreo de playa de anidación y zona de rompiente",
+  "hatchlings reached the sea": "crías llegaron al mar",
+  "Every nest on this beach is counted, protected, and opened once the hatchlings have gone. Only a fraction of them will ever come back to this shore, which is why each season is counted so carefully.":
+    "Cada nido de esta playa se cuenta, se protege y se abre una vez que las crías se han ido. Solo una fracción volverá alguna vez a esta costa, y por eso cada temporada se cuenta con tanto cuidado.",
+  "Who nests on this shore": "Quién anida en esta costa",
+  "Totals for the seasons currently shown.": "Totales de las temporadas mostradas.",
+  "Species": "Especies",
+  "Measure": "Medida",
+  "Seasons": "Temporadas",
+  "to": "a",
+  "Olive Ridley": "Tortuga lora",
+  "Green Turtle": "Tortuga verde",
+  "Hatchlings released": "Crías liberadas",
+  "Nests recorded": "Nidos registrados",
+  "Nests protected": "Nidos protegidos",
+  "Hatch success": "Éxito de eclosión",
+  "Species mix": "Proporción por especie",
+  "Strongest season": "Mejor temporada",
+  "of shown": "de lo mostrado",
+  "hidden": "oculto",
+  "Species mix by season": "Proporción por especie, por temporada",
+  "by season": "por temporada",
+  "Share of eggs that produced a hatchling reaching the sea.":
+    "Proporción de huevos que produjeron una cría que llegó al mar.",
+  "Each bar fills to 100%, so this shows the balance between species rather than the volume.":
+    "Cada barra llega al 100%, así que muestra el equilibrio entre especies y no el volumen.",
+  "Each band is one species. Drag the handles under the chart to narrow the seasons shown.":
+    "Cada franja es una especie. Arrastrá los controles debajo del gráfico para acotar las temporadas mostradas.",
+  "Typical hatchlings entering the water each week, averaged across all seasons. Each species is measured from zero, so the two curves can be compared directly. Drag the handles under the chart to zoom into any stretch of weeks.":
+    "Crías que entran al agua cada semana, en promedio de todas las temporadas. Cada especie se mide desde cero, así que las dos curvas se pueden comparar directamente. Arrastrá los controles debajo del gráfico para acercarte a cualquier tramo de semanas.",
+  "Showing": "Mostrando",
+  "Show the full year": "Ver el año completo",
+  "Every season, laid over each other": "Todas las temporadas, superpuestas",
+  "One line per season, aligned by week of the year, so you can see whether a peak arrived early or late. Tap a year to pull it forward or push it back. Counts both species together.":
+    "Una línea por temporada, alineadas por semana del año, para ver si un pico llegó temprano o tarde. Tocá un año para destacarlo o atenuarlo. Cuenta ambas especies juntas.",
+  "All seasons": "Todas las temporadas",
+  "Just the latest": "Solo la más reciente",
+  "Placeholder figures. Replace ANNUAL_RECORDS and WEEKLY_AVERAGE at the top of this file with the beach\u2019s own records, then add the source and survey method here.":
+    "Cifras de ejemplo. Reemplazá ANNUAL_RECORDS y WEEKLY_AVERAGE al inicio de este archivo con los registros de la playa, y agregá acá la fuente y el método de muestreo."
+};
+
+function swapChartLang(lang){
+  var dict = lang === "es" ? window.__CHART_ES : null;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var n, list = [];
+  while((n = walker.nextNode())) list.push(n);
+  list.forEach(function(node){
+    if(!node.__en) node.__en = node.nodeValue;
+    var t = node.__en.trim();
+    if(!t) return;
+    node.nodeValue = (dict && dict[t]) ? node.__en.replace(t, dict[t]) : node.__en;
+  });
+  document.documentElement.lang = lang;
+}
+
+window.addEventListener("message", function(e){
+  if(e.data && e.data.damasLang){
+    window.__lang = e.data.damasLang;
+    /* wait a tick so React has finished any pending render */
+    setTimeout(function(){ swapChartLang(window.__lang); }, 60);
+  }
+});
+/* ask the parent which language is active, once we are up */
+window.addEventListener("load", function(){
+  if(window.parent !== window) window.parent.postMessage({ damasWantsLang: true }, "*");
+});
+</script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/plain" id="dashSrc">
+import { useState, useMemo, useEffect } from "https://esm.sh/react@18.3.1";
+import { createRoot } from "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1";
+import {
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Brush,
+} from "https://esm.sh/recharts@2.12.7?deps=react@18.3.1,react-dom@18.3.1";
+
+/* ============================================================
+   1. REPLACE THIS SECTION WITH REAL DATA
+   ============================================================
+   One row per year, per species.
+   nests      = nests recorded or relocated
+   eggs       = total eggs in those nests
+   hatchlings = hatchlings that reached the sea
+   Hatch success is calculated automatically (hatchlings / eggs).
+   Add or remove years freely. Everything below adapts.
+============================================================ */
+
+const ANNUAL_RECORDS = [
+  { year: 2018, species: "oliveRidley", nests: 412, eggs: 41200, hatchlings: 30900 },
+  { year: 2018, species: "green", nests: 38, eggs: 3610, hatchlings: 2530 },
+
+  { year: 2019, species: "oliveRidley", nests: 468, eggs: 46800, hatchlings: 35600 },
+  { year: 2019, species: "green", nests: 41, eggs: 3900, hatchlings: 2800 },
+
+  { year: 2020, species: "oliveRidley", nests: 355, eggs: 35500, hatchlings: 24900 },
+  { year: 2020, species: "green", nests: 33, eggs: 3140, hatchlings: 2120 },
+
+  { year: 2021, species: "oliveRidley", nests: 501, eggs: 50100, hatchlings: 38600 },
+  { year: 2021, species: "green", nests: 47, eggs: 4470, hatchlings: 3300 },
+
+  { year: 2022, species: "oliveRidley", nests: 534, eggs: 53400, hatchlings: 41200 },
+  { year: 2022, species: "green", nests: 52, eggs: 4940, hatchlings: 3700 },
+
+  { year: 2023, species: "oliveRidley", nests: 489, eggs: 48900, hatchlings: 36700 },
+  { year: 2023, species: "green", nests: 58, eggs: 5510, hatchlings: 4130 },
+
+  { year: 2024, species: "oliveRidley", nests: 572, eggs: 57200, hatchlings: 45200 },
+  { year: 2024, species: "green", nests: 63, eggs: 5990, hatchlings: 4610 },
+
+  { year: 2025, species: "oliveRidley", nests: 610, eggs: 61000, hatchlings: 48800 },
+  { year: 2025, species: "green", nests: 71, eggs: 6750, hatchlings: 5270 },
+];
+
+/* Typical hatchlings released per week, averaged across seasons.
+   52 rows, one per week. `label` is the date the week begins and is what
+   shows on the chart. Replace with the beach's own weekly averages. */
+const WEEKLY_AVERAGE = [
+  { week: 1, label: "Jan 1", oliveRidley: 426, green: 53 },
+  { week: 2, label: "Jan 8", oliveRidley: 242, green: 32 },
+  { week: 3, label: "Jan 15", oliveRidley: 204, green: 27 },
+  { week: 4, label: "Jan 22", oliveRidley: 179, green: 24 },
+  { week: 5, label: "Jan 29", oliveRidley: 141, green: 20 },
+  { week: 6, label: "Feb 5", oliveRidley: 107, green: 16 },
+  { week: 7, label: "Feb 12", oliveRidley: 92, green: 14 },
+  { week: 8, label: "Feb 19", oliveRidley: 83, green: 12 },
+  { week: 9, label: "Feb 26", oliveRidley: 63, green: 9 },
+  { week: 10, label: "Mar 5", oliveRidley: 44, green: 6 },
+  { week: 11, label: "Mar 12", oliveRidley: 35, green: 5 },
+  { week: 12, label: "Mar 19", oliveRidley: 32, green: 4 },
+  { week: 13, label: "Mar 26", oliveRidley: 26, green: 4 },
+  { week: 14, label: "Apr 2", oliveRidley: 19, green: 3 },
+  { week: 15, label: "Apr 9", oliveRidley: 14, green: 2 },
+  { week: 16, label: "Apr 16", oliveRidley: 14, green: 2 },
+  { week: 17, label: "Apr 23", oliveRidley: 12, green: 2 },
+  { week: 18, label: "Apr 30", oliveRidley: 11, green: 2 },
+  { week: 19, label: "May 7", oliveRidley: 10, green: 1 },
+  { week: 20, label: "May 14", oliveRidley: 9, green: 1 },
+  { week: 21, label: "May 21", oliveRidley: 13, green: 2 },
+  { week: 22, label: "May 28", oliveRidley: 19, green: 3 },
+  { week: 23, label: "Jun 4", oliveRidley: 25, green: 4 },
+  { week: 24, label: "Jun 11", oliveRidley: 28, green: 5 },
+  { week: 25, label: "Jun 18", oliveRidley: 46, green: 6 },
+  { week: 26, label: "Jun 25", oliveRidley: 100, green: 11 },
+  { week: 27, label: "Jul 2", oliveRidley: 161, green: 17 },
+  { week: 28, label: "Jul 9", oliveRidley: 202, green: 20 },
+  { week: 29, label: "Jul 16", oliveRidley: 225, green: 22 },
+  { week: 30, label: "Jul 23", oliveRidley: 320, green: 32 },
+  { week: 31, label: "Jul 30", oliveRidley: 450, green: 45 },
+  { week: 32, label: "Aug 6", oliveRidley: 560, green: 56 },
+  { week: 33, label: "Aug 13", oliveRidley: 601, green: 60 },
+  { week: 34, label: "Aug 20", oliveRidley: 758, green: 74 },
+  { week: 35, label: "Aug 27", oliveRidley: 1058, green: 99 },
+  { week: 36, label: "Sep 3", oliveRidley: 1368, green: 126 },
+  { week: 37, label: "Sep 10", oliveRidley: 1553, green: 142 },
+  { week: 38, label: "Sep 17", oliveRidley: 1616, green: 147 },
+  { week: 39, label: "Sep 24", oliveRidley: 1808, green: 165 },
+  { week: 40, label: "Oct 1", oliveRidley: 2045, green: 187 },
+  { week: 41, label: "Oct 8", oliveRidley: 2222, green: 204 },
+  { week: 42, label: "Oct 15", oliveRidley: 2248, green: 207 },
+  { week: 43, label: "Oct 22", oliveRidley: 2188, green: 203 },
+  { week: 44, label: "Oct 29", oliveRidley: 2097, green: 197 },
+  { week: 45, label: "Nov 5", oliveRidley: 2015, green: 191 },
+  { week: 46, label: "Nov 12", oliveRidley: 1979, green: 189 },
+  { week: 47, label: "Nov 19", oliveRidley: 1840, green: 179 },
+  { week: 48, label: "Nov 26", oliveRidley: 1524, green: 156 },
+  { week: 49, label: "Dec 3", oliveRidley: 1185, green: 131 },
+  { week: 50, label: "Dec 10", oliveRidley: 980, green: 116 },
+  { week: 51, label: "Dec 17", oliveRidley: 914, green: 109 },
+  { week: 52, label: "Dec 24", oliveRidley: 713, green: 86 },
+];
+
+/* Weekly hatchling totals for each individual season, used by the
+   season-comparison chart. One array of 52 numbers per year, in week order,
+   counting both species together. Delete a year here and it simply drops
+   out of that chart. */
+const WEEKLY_BY_SEASON = {
+  2018: [436, 215, 163, 179, 116, 102, 96, 71, 52, 40, 30, 30, 21, 18, 15, 13, 12, 9, 9, 7, 11, 18, 21, 26, 43, 92, 147, 189, 178, 291, 366, 442, 567, 686, 968, 1208, 1384, 1538, 1582, 2021, 1888, 1847, 1762, 2003, 1577, 1657, 1632, 1300, 1050, 914, 729, 649],
+  2019: [273, 194, 188, 130, 120, 106, 90, 74, 44, 39, 34, 29, 20, 16, 17, 13, 13, 9, 10, 15, 23, 29, 29, 47, 108, 143, 204, 208, 292, 403, 616, 551, 719, 1043, 1534, 1391, 1616, 1860, 2298, 2458, 2516, 2085, 2083, 1970, 2233, 2118, 1410, 1113, 943, 880, 740, 457],
+  2020: [294, 161, 153, 137, 100, 72, 76, 70, 49, 35, 26, 26, 22, 15, 11, 10, 9, 8, 7, 6, 11, 14, 17, 22, 30, 74, 118, 164, 167, 203, 297, 389, 449, 614, 779, 970, 990, 1150, 1464, 1452, 1504, 1446, 1674, 1602, 1435, 1495, 1327, 1009, 970, 689, 705, 583],
+  2021: [765, 505, 246, 257, 207, 182, 120, 99, 98, 73, 53, 42, 39, 33, 20, 15, 16, 15, 12, 11, 11, 17, 24, 29, 31, 54, 108, 196, 239, 240, 405, 443, 555, 665, 806, 1168, 1722, 1773, 1539, 2231, 2166, 2560, 2724, 2168, 2255, 2371, 2015, 2272, 1673, 1386, 983, 1168],
+  2022: [1080, 845, 586, 317, 228, 198, 158, 149, 125, 93, 85, 62, 45, 38, 33, 21, 15, 20, 16, 14, 13, 11, 18, 26, 29, 33, 53, 112, 198, 225, 262, 343, 600, 642, 710, 926, 1400, 1588, 2059, 1918, 2164, 2443, 2282, 2625, 2369, 2148, 2600, 2141, 2179, 1942, 1454, 1134],
+  2023: [797, 471, 292, 253, 176, 145, 106, 93, 93, 62, 55, 35, 34, 34, 22, 14, 15, 14, 14, 11, 9, 15, 24, 32, 36, 57, 101, 173, 214, 237, 330, 513, 597, 601, 777, 1023, 1592, 1882, 1813, 1878, 2054, 2155, 2405, 2527, 2010, 2416, 1941, 2090, 1533, 1376, 1234, 984],
+  2024: [529, 314, 296, 212, 197, 146, 111, 109, 90, 61, 42, 49, 39, 30, 17, 18, 15, 17, 12, 11, 18, 30, 38, 37, 57, 150, 219, 283, 264, 372, 629, 727, 702, 1127, 1448, 1954, 1806, 2339, 2091, 2966, 2888, 2828, 2927, 3098, 2488, 2344, 2454, 1878, 1414, 1197, 1079, 883],
+  2025: [650, 362, 278, 262, 221, 151, 151, 142, 82, 57, 52, 53, 39, 27, 21, 22, 19, 18, 15, 15, 22, 27, 35, 40, 62, 161, 248, 261, 368, 523, 709, 697, 896, 1205, 1486, 1713, 2322, 2231, 2588, 3308, 3264, 3388, 2732, 2739, 2702, 2444, 2543, 2094, 1957, 1364, 1165, 1158],
+};
+
+/* Species list. Remove any that don't nest on this beach, add any that do.
+   The id must match the keys used above. */
+const SPECIES = [
+  { id: "oliveRidley", label: "Olive Ridley", latin: "Lepidochelys olivacea", color: "#DCC85A" },
+  { id: "green", label: "Green Turtle", latin: "Chelonia mydas", color: "#30D3A2" },
+];
+
+/* Optional: notes that appear under the year chart. Delete if unused. */
+const FIELD_NOTES = {
+  2020: "Reduced patrol coverage during travel restrictions.",
+  2023: "Two storm events washed out nests in October.",
+};
+
+/* ============================================================
+   2. STYLE TOKENS
+============================================================ */
+
+const T = {
+  abyss: "#03141F",
+  ink: "#06202E",
+  shallow: "#0E4C5E",
+  panel: "#102530",
+  panelEdge: "#1A3644",
+  sand: "#E7F1EE",
+  muted: "#A9CBCB",
+  rule: "#22454F",
+  soft: "0 18px 44px rgba(2,10,18,0.45)",
+  r: { sm: 14, md: 20, lg: 28, pill: 999 },
+  display: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif",
+  body: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  /* Numbers use the same warm serif as the headings, with old-style figures
+     that sit naturally in running text rather than reading like a readout. */
+  figure: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif",
+  label: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+};
+
+/* Suspended particles drifting up through the water. Purely decorative. */
+const MOTES = [
+  { left: 4, bottom: -4, size: 5, dur: 30, delay: 0 },
+  { left: 11, bottom: -8, size: 3, dur: 41, delay: 5 },
+  { left: 18, bottom: -2, size: 7, dur: 26, delay: 11 },
+  { left: 25, bottom: -10, size: 4, dur: 36, delay: 2 },
+  { left: 33, bottom: -5, size: 6, dur: 44, delay: 16 },
+  { left: 40, bottom: -3, size: 3, dur: 29, delay: 8 },
+  { left: 47, bottom: -9, size: 8, dur: 38, delay: 21 },
+  { left: 54, bottom: -6, size: 4, dur: 33, delay: 13 },
+  { left: 61, bottom: -2, size: 6, dur: 47, delay: 4 },
+  { left: 68, bottom: -7, size: 3, dur: 28, delay: 18 },
+  { left: 75, bottom: -4, size: 7, dur: 40, delay: 9 },
+  { left: 82, bottom: -9, size: 4, dur: 31, delay: 24 },
+  { left: 89, bottom: -3, size: 5, dur: 43, delay: 6 },
+  { left: 96, bottom: -6, size: 3, dur: 35, delay: 15 },
+];
+
+/* Round drag handle for the scroll strip under each chart. */
+const RoundHandle = ({ x = 0, y = 0, width = 0, height = 0 }) => {
+  const cx = x + width / 2;
+  const cy = y + height / 2;
+  return (
+    <g style={{ cursor: "ew-resize" }}>
+      <circle cx={cx} cy={cy} r={11} fill="rgba(6,32,46,0.55)" />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={9}
+        fill="rgba(10,40,54,0.92)"
+        stroke="rgba(206,248,244,0.9)"
+        strokeWidth={2}
+      />
+      <circle cx={cx} cy={cy} r={2.8} fill="rgba(206,248,244,0.95)" />
+    </g>
+  );
+};
+
+/* Frosted surface used by every card, panel, and control. */
+const GLASS = {
+  background: "rgba(126,214,214,0.075)",
+  backdropFilter: "blur(22px) saturate(155%)",
+  WebkitBackdropFilter: "blur(22px) saturate(155%)",
+  border: "1px solid rgba(190,240,240,0.14)",
+  boxShadow:
+    "0 22px 48px rgba(1,10,18,0.45), inset 0 1px 0 rgba(214,255,252,0.16), inset 0 -1px 0 rgba(255,255,255,0.03)",
+};
+
+const GLASS_THIN = {
+  background: "rgba(126,214,214,0.05)",
+  backdropFilter: "blur(14px) saturate(145%)",
+  WebkitBackdropFilter: "blur(14px) saturate(145%)",
+  border: "1px solid rgba(190,240,240,0.12)",
+  boxShadow: "inset 0 1px 0 rgba(214,255,252,0.13)",
+};
+
+const METRICS = [
+  { id: "hatchlings", label: "Hatchlings released", short: "released" },
+  { id: "nests", label: "Nests recorded", short: "nests" },
+  { id: "rate", label: "Hatch success", short: "success" },
+  { id: "mix", label: "Species mix", short: "mix" },
+];
+
+const fmt = (n) => n.toLocaleString("en-US");
+const pct = (n) => `${(n * 100).toFixed(1)}%`;
+
+/* ============================================================
+   3. COMPONENT
+============================================================ */
+
+function TurtleHatchingDashboard() {
+  const years = useMemo(
+    () => [...new Set(ANNUAL_RECORDS.map((r) => r.year))].sort((a, b) => a - b),
+    []
+  );
+
+  const [active, setActive] = useState(SPECIES.map((s) => s.id));
+  const [metric, setMetric] = useState("hatchlings");
+  const [from, setFrom] = useState(years[0]);
+  const [to, setTo] = useState(years[years.length - 1]);
+  const [animate, setAnimate] = useState(true);
+  const [narrow, setNarrow] = useState(false);
+
+  // Dragging the brush on the year chart moves the same range the dropdowns set.
+  const yearBrush = (e) => {
+    if (!e || e.startIndex == null || e.endIndex == null) return;
+    const a = years[e.startIndex];
+    const b = years[e.endIndex];
+    if (a !== from) setFrom(a);
+    if (b !== to) setTo(b);
+  };
+
+  // The weekly chart keeps its own window, in week indices.
+  const lastWeek = WEEKLY_AVERAGE.length - 1;
+  const [weekWindow, setWeekWindow] = useState([0, lastWeek]);
+  const weekZoomed = weekWindow[0] !== 0 || weekWindow[1] !== lastWeek;
+  const weekLabel = (i) => WEEKLY_AVERAGE[i]?.label ?? "";
+
+  const [compareWindow, setCompareWindow] = useState([0, lastWeek]);
+
+  useEffect(() => {
+    const check = () => setNarrow(window.innerWidth < 720);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setAnimate(!mq.matches);
+  }, []);
+
+  const range = years.filter((y) => y >= from && y <= to);
+  const shown = SPECIES.filter((s) => active.includes(s.id));
+
+  // Seasons that have their own weekly record, within the selected range.
+  const seasonYears = useMemo(
+    () => range.filter((y) => WEEKLY_BY_SEASON[y]),
+    [range]
+  );
+
+  // Older seasons sit deeper and darker, the newest reads brightest.
+  const yearColor = (y) => {
+    const all = Object.keys(WEEKLY_BY_SEASON).map(Number).sort((a, b) => a - b);
+    const t = all.length > 1 ? all.indexOf(y) / (all.length - 1) : 1;
+    const deep = [32, 92, 134];
+    const lit = [136, 245, 214];
+    const c = deep.map((d, i) => Math.round(d + (lit[i] - d) * t));
+    return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  };
+
+  const compareData = useMemo(
+    () =>
+      WEEKLY_AVERAGE.map((w, i) => {
+        const row = { label: w.label, week: w.week };
+        seasonYears.forEach((y) => {
+          row[y] = WEEKLY_BY_SEASON[y][i];
+        });
+        return row;
+      }),
+    [seasonYears]
+  );
+
+  // Which seasons are picked out for comparison. The rest stay on the chart
+  // as faint context lines rather than disappearing.
+  const [picked, setPicked] = useState(null); // null means every season in range
+  const inRange = picked ? seasonYears.filter((y) => picked.includes(y)) : [];
+  // If the season range moved past every picked year, show them all again.
+  const pickedYears = picked && inRange.length ? inRange : seasonYears;
+  const isPicked = (y) => pickedYears.includes(y);
+  const soloed = pickedYears.length === 1;
+
+  const togglePicked = (y) => {
+    setPicked((prev) => {
+      const base = prev ?? seasonYears;
+      const next = base.includes(y) ? base.filter((x) => x !== y) : [...base, y];
+      return next.length ? next : base; // never empty the chart
+    });
+  };
+
+
+  const toggle = (id) =>
+    setActive((prev) =>
+      prev.includes(id)
+        ? prev.length === 1
+          ? prev
+          : prev.filter((x) => x !== id)
+        : [...prev, id]
+    );
+
+  const yearData = useMemo(
+    () =>
+      years.map((year) => {
+        const row = { year };
+        const recs = SPECIES.map((s) => ({
+          s,
+          rec: ANNUAL_RECORDS.find((r) => r.year === year && r.species === s.id),
+        })).filter((x) => x.rec);
+
+        // In mix view each bar fills to 100%, using only the species shown.
+        const mixBase = recs
+          .filter((x) => active.includes(x.s.id))
+          .reduce((a, x) => a + x.rec.hatchlings, 0);
+
+        recs.forEach(({ s, rec }) => {
+          if (metric === "rate") {
+            row[s.id] = rec.eggs > 0 ? rec.hatchlings / rec.eggs : 0;
+          } else if (metric === "mix") {
+            row[s.id] = mixBase > 0 ? rec.hatchlings / mixBase : 0;
+          } else {
+            row[s.id] = rec[metric];
+          }
+        });
+        return row;
+      }),
+    [years, metric, active]
+  );
+
+  const totals = useMemo(() => {
+    const rows = ANNUAL_RECORDS.filter(
+      (r) => r.year >= from && r.year <= to && active.includes(r.species)
+    );
+    const hatchlings = rows.reduce((a, r) => a + r.hatchlings, 0);
+    const nests = rows.reduce((a, r) => a + r.nests, 0);
+    const eggs = rows.reduce((a, r) => a + r.eggs, 0);
+    const best = range
+      .map((y) => ({
+        y,
+        v: rows.filter((r) => r.year === y).reduce((a, r) => a + r.hatchlings, 0),
+      }))
+      .sort((a, b) => b.v - a.v)[0];
+    return { hatchlings, nests, rate: eggs ? hatchlings / eggs : 0, best };
+  }, [from, to, active, range]);
+
+  const seasonData = WEEKLY_AVERAGE.map((w) => ({
+    ...w,
+    total: shown.reduce((a, s) => a + (w[s.id] || 0), 0),
+  }));
+
+    const axis = {
+    stroke: "transparent",
+    tick: { fill: T.muted, fontSize: 13, fontFamily: T.figure },
+    tickMargin: 10,
+  };
+
+  const TipBox = ({ active: on, payload, label, suffix, raw }) => {
+    if (!on || !payload?.length) return null;
+    return (
+      <div
+        style={{
+          ...GLASS,
+          background: "rgba(12,32,42,0.72)",
+          borderRadius: T.r.sm,
+          padding: "12px 15px",
+          fontFamily: T.figure,
+          fontSize: 14,
+          color: T.sand,
+        }}
+      >
+        <div
+          style={{
+            color: T.muted,
+            fontFamily: T.label,
+            fontSize: 11,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            marginBottom: 8,
+          }}
+        >
+          {label} {suffix}
+        </div>
+        {payload
+          .filter((p) => p.value > 0)
+          .map((p) => (
+            <div
+              key={p.dataKey}
+              style={{
+                display: "flex",
+                gap: 18,
+                justifyContent: "space-between",
+                lineHeight: 1.7,
+              }}
+            >
+              <span style={{ color: p.color, fontFamily: T.body, fontSize: 13 }}>
+                {SPECIES.find((s) => s.id === p.dataKey)?.label ?? p.name ?? p.dataKey}
+              </span>
+              <span>
+                {!raw && (metric === "rate" || metric === "mix")
+                  ? pct(p.value)
+                  : fmt(p.value)}
+              </span>
+            </div>
+          ))}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        background: "transparent",
+        color: T.sand,
+        fontFamily: T.body,
+        minHeight: "100vh",
+        padding: "0 18px 56px",
+        overflowX: "hidden",
+      }}
+    >
+      <style>{`
+        .tl-btn { cursor:pointer; background:none; transition:background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease; }
+        .tl-btn:hover { border-color:rgba(255,255,255,0.30); box-shadow:0 6px 18px rgba(2,10,18,0.30); }
+        .tl-btn:focus-visible { outline:2px solid rgba(255,255,255,0.75); outline-offset:3px; border-radius:${T.r.pill}px; }
+        select:focus-visible { outline:2px solid rgba(255,255,255,0.75); outline-offset:3px; }
+        .tl-wrap { position:relative; z-index:2; max-width:1040px; margin:0 auto; }
+        .tl-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+        @media (min-width:720px){ .tl-stats { grid-template-columns:repeat(4,1fr); } }
+
+        /* ---- Water column ---------------------------------------- */
+        .tl-water {
+          position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+          background:linear-gradient(180deg,
+            #1892A6 0%,
+            #0F6C87 14%,
+            #073A54 34%,
+            #052738 62%,
+            #03141F 100%);
+        }
+        /* Sun shafts angling down from the surface */
+        .tl-shafts {
+          position:absolute; top:-20%; left:-30%; width:160%; height:120%;
+          background:repeating-linear-gradient(
+            99deg,
+            rgba(255,255,255,0) 0px,
+            rgba(214,255,250,0.16) 46px,
+            rgba(230,255,252,0.30) 86px,
+            rgba(214,255,250,0.10) 120px,
+            rgba(255,255,255,0) 190px,
+            rgba(255,255,255,0) 300px
+          );
+          filter:blur(10px);
+          mask-image:linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 42%, rgba(0,0,0,0) 82%);
+          -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 42%, rgba(0,0,0,0) 82%);
+          animation:tl-drift 20s ease-in-out infinite alternate;
+        }
+        /* Caustics: rippling light pooling under the surface */
+        .tl-caustic {
+          position:absolute; top:-8%; left:-25%; width:150%; height:70%;
+          background:
+            radial-gradient(42% 24% at 18% 14%, rgba(180,255,240,0.34) 0%, rgba(180,255,240,0) 68%),
+            radial-gradient(38% 20% at 48% 6%, rgba(150,235,255,0.30) 0%, rgba(150,235,255,0) 68%),
+            radial-gradient(36% 22% at 76% 18%, rgba(190,255,235,0.28) 0%, rgba(190,255,235,0) 68%),
+            radial-gradient(30% 16% at 92% 6%, rgba(160,245,255,0.24) 0%, rgba(160,245,255,0) 68%);
+          filter:blur(6px);
+          animation:tl-ripple 14s ease-in-out infinite alternate;
+        }
+        /* Seafloor glow at depth */
+        .tl-floor {
+          position:absolute; bottom:0; left:0; right:0; height:40%;
+          background:radial-gradient(90% 100% at 50% 122%, rgba(228,198,140,0.22) 0%, rgba(228,198,140,0) 68%);
+        }
+        .tl-mote {
+          position:absolute; border-radius:50%;
+          background:rgba(232,252,250,0.85);
+          box-shadow:0 0 12px rgba(190,250,245,0.8);
+          animation:tl-rise linear infinite;
+        }
+        /* ---- Surface: the waterline above the title ---------------- */
+        .tl-surface { position:relative; z-index:2; height:104px; margin:0 -18px 10px; overflow:hidden; }
+        .tl-surface svg { position:absolute; bottom:0; left:0; width:220%; height:100%; }
+        .tl-wave-a { animation:tl-swell 15s ease-in-out infinite alternate; }
+        .tl-wave-b { animation:tl-swell 11s ease-in-out infinite alternate-reverse; }
+
+        @keyframes tl-drift { from { transform:translateX(-4%) } to { transform:translateX(4%) } }
+        @keyframes tl-ripple {
+          0% { transform:translate3d(-3%,0,0) scale(1) }
+          50% { transform:translate3d(1%,2%,0) scale(1.07) }
+          100% { transform:translate3d(3%,0,0) scale(1) }
+        }
+        @keyframes tl-swell { from { transform:translateX(0) } to { transform:translateX(-45%) } }
+        @keyframes tl-rise {
+          0% { transform:translateY(0) translateX(0); opacity:0 }
+          10% { opacity:.9 }
+          75% { opacity:.6 }
+          100% { transform:translateY(-102vh) translateX(26px); opacity:0 }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tl-shafts, .tl-caustic, .tl-mote, .tl-wave-a, .tl-wave-b { animation:none !important; }
+          .tl-mote { opacity:.5; }
+        }
+      `}</style>
+
+      <div className="tl-water" aria-hidden="true">
+        <div className="tl-shafts" />
+        <div className="tl-caustic" />
+        <div className="tl-floor" />
+        {MOTES.map((m, i) => (
+          <span
+            key={i}
+            className="tl-mote"
+            style={{
+              left: `${m.left}%`,
+              bottom: `${m.bottom}%`,
+              width: m.size,
+              height: m.size,
+              animationDuration: `${m.dur}s`,
+              animationDelay: `${m.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Waterline: the page begins just under the surface */}
+      <div className="tl-surface" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="tl-wave-a">
+          <path
+            d="M0,52 C120,86 240,18 360,42 C480,66 600,110 720,84 C840,58 960,12 1080,34 C1200,56 1320,92 1440,70 L1440,0 L0,0 Z"
+            fill="rgba(150,240,245,0.18)"
+          />
+        </svg>
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="tl-wave-b">
+          <path
+            d="M0,70 C130,40 260,96 390,74 C520,52 650,8 780,34 C910,60 1040,104 1170,82 C1300,60 1370,36 1440,44 L1440,0 L0,0 Z"
+            fill="rgba(214,255,252,0.10)"
+          />
+          <path
+            d="M0,70 C130,40 260,96 390,74 C520,52 650,8 780,34 C910,60 1040,104 1170,82 C1300,60 1370,36 1440,44"
+            fill="none"
+            stroke="rgba(226,255,252,0.55)"
+            strokeWidth="2"
+          />
+        </svg>
+      </div>
+
+      <div className="tl-wrap">
+        {/* Header */}
+        <header style={{ margin: "18px 0 28px" }}>
+          <div
+            style={{
+              fontFamily: T.label,
+              fontSize: 11,
+              letterSpacing: "0.22em",
+              textTransform: "uppercase",
+              color: "#7FE4CE",
+            }}
+          >
+            Nesting beach and surf zone monitoring
+          </div>
+          <h1
+            style={{
+              fontFamily: T.display,
+              fontSize: "clamp(30px, 6vw, 52px)",
+              lineHeight: 1.05,
+              margin: "10px 0 8px",
+              fontWeight: 400,
+            }}
+          >
+            {years[0]} to {years[years.length - 1]}:
+            <br />
+            <em
+              style={{
+                color: "#7FE4CE",
+                fontStyle: "italic",
+                textShadow: "0 0 26px rgba(90,225,200,0.45)",
+              }}
+            >
+              {fmt(ANNUAL_RECORDS.reduce((a, r) => a + r.hatchlings, 0))}
+            </em>{" "}
+            hatchlings reached the sea
+          </h1>
+          <p style={{ color: "#CFE4E1", maxWidth: 560, fontSize: 15, lineHeight: 1.6 }}>
+            Every nest on this beach is counted, protected, and opened once the hatchlings have
+            gone. Only a fraction of them will ever come back to this shore, which is why each
+            season is counted so carefully.
+          </p>
+        </header>
+
+        {/* Species key */}
+        <Panel
+          title="Who nests on this shore"
+          note="Totals for the seasons currently shown."
+        >
+          <div style={{ display: "grid", gap: 8 }}>
+            {SPECIES.map((s) => {
+              const rows = ANNUAL_RECORDS.filter(
+                (r) => r.species === s.id && r.year >= from && r.year <= to
+              );
+              const h = rows.reduce((a, r) => a + r.hatchlings, 0);
+              const share = totals.hatchlings ? h / totals.hatchlings : 0;
+              const on = active.includes(s.id);
+              return (
+                <div
+                  key={s.id}
+                  style={{
+                    ...GLASS_THIN,
+                    background: on ? `${s.color}1C` : "rgba(255,255,255,0.03)",
+                    borderRadius: T.r.md,
+                    padding: "15px 18px",
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: 12,
+                    opacity: on ? 1 : 0.45,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 10,
+                      height: 10,
+                      borderRadius: "50%",
+                      background: s.color,
+                      boxShadow: `0 0 12px ${s.color}99`,
+                      flexShrink: 0,
+                    }}
+                    aria-hidden
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 15 }}>{s.label}</div>
+                    <div
+                      style={{
+                        fontFamily: T.display,
+                        fontStyle: "italic",
+                        fontSize: 13,
+                        color: T.muted,
+                      }}
+                    >
+                      {s.latin}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: "right", fontFamily: T.figure, fontSize: 19 }}>
+                    <div>{fmt(h)}</div>
+                    <div style={{ color: T.muted, fontFamily: T.body, fontSize: 11 }}>
+                      {on ? pct(share) + " of shown" : "hidden"}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
+
+        {/* Controls */}
+        <section
+          style={{
+            ...GLASS,
+            borderRadius: T.r.lg,
+            padding: "22px 22px 24px",
+            marginBottom: 24,
+          }}
+        >
+          <Label>Species</Label>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
+            {SPECIES.map((s) => {
+              const on = active.includes(s.id);
+              return (
+                <button
+                  key={s.id}
+                  className="tl-btn"
+                  onClick={() => toggle(s.id)}
+                  aria-pressed={on}
+                  style={{
+                    ...GLASS_THIN,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 9,
+                    border: `1px solid ${on ? `${s.color}88` : "rgba(255,255,255,0.09)"}`,
+                    borderRadius: T.r.pill,
+                    background: on ? `${s.color}2E` : "rgba(255,255,255,0.035)",
+                    color: on ? T.sand : T.muted,
+                    padding: "9px 16px",
+                    fontFamily: T.body,
+                    fontSize: 13,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 9,
+                      height: 9,
+                      borderRadius: "50%",
+                      background: on ? s.color : "transparent",
+                      border: `1px solid ${s.color}`,
+                      boxShadow: on ? `0 0 10px ${s.color}AA` : "none",
+                    }}
+                  />
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 26 }}>
+            <div>
+              <Label>Measure</Label>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {METRICS.map((m) => (
+                  <button
+                    key={m.id}
+                    className="tl-btn"
+                    onClick={() => setMetric(m.id)}
+                    aria-pressed={metric === m.id}
+                    style={{
+                      ...GLASS_THIN,
+                      border: `1px solid ${
+                        metric === m.id ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.09)"
+                      }`,
+                      borderRadius: T.r.pill,
+                      color: metric === m.id ? T.sand : T.muted,
+                      background:
+                        metric === m.id ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.035)",
+                      padding: "9px 16px",
+                      fontFamily: T.body,
+                      fontSize: 13,
+                    }}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <Label>Seasons</Label>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>                <YearSelect value={from} options={years.filter((y) => y <= to)} onChange={setFrom} />
+                <span style={{ color: T.muted, fontFamily: T.body, fontSize: 13 }}>to</span>
+                <YearSelect value={to} options={years.filter((y) => y >= from)} onChange={setTo} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Summary */}
+        <div className="tl-stats" style={{ marginBottom: 22 }}>
+          <Stat label="Hatchlings released" value={fmt(totals.hatchlings)} />
+          <Stat label="Nests protected" value={fmt(totals.nests)} />
+          <Stat label="Hatch success" value={pct(totals.rate)} />
+          <Stat label="Strongest season" value={totals.best ? totals.best.y : "—"} />
+        </div>
+
+        {/* Year chart */}
+        <Panel
+          title={
+            metric === "mix"
+              ? "Species mix by season"
+              : METRICS.find((m) => m.id === metric).label + " by season"
+          }
+          note={
+            metric === "rate"
+              ? "Share of eggs that produced a hatchling reaching the sea."
+              : metric === "mix"
+              ? "Each bar fills to 100%, so this shows the balance between species rather than the volume."
+              : "Each band is one species. Drag the handles under the chart to narrow the seasons shown."
+          }
+        >
+          <div style={{ height: 380, filter: "drop-shadow(0 0 14px rgba(120,230,215,0.16))" }}>
+            <ResponsiveContainer width="100%" height="100%">
+              {metric === "rate" ? (
+                <LineChart data={yearData} margin={{ top: 8, right: 8, bottom: 4, left: -8 }}>
+                  <CartesianGrid stroke="#FFFFFF" strokeOpacity={0.10} strokeDasharray="1 8" strokeLinecap="round" vertical={false} />
+                  <XAxis dataKey="year" {...axis} tickLine={false} />
+                  <YAxis
+                    {...axis}
+                    tickLine={false}
+                    domain={[0, 1]}
+                    tickFormatter={(v) => `${Math.round(v * 100)}%`}
+                  />
+                  <Tooltip content={<TipBox suffix="season" />} cursor={{ stroke: "rgba(255,255,255,0.22)", strokeDasharray: "3 5" }} />
+                  {shown.map((s) => (
+                    <Line
+                      key={s.id}
+                      type="monotone"
+                      dataKey={s.id}
+                      stroke={s.color}
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      dot={{ r: 3.5, fill: T.ink, strokeWidth: 2 }}
+                      activeDot={{ r: 6, strokeWidth: 0 }}
+                      isAnimationActive={animate}
+                    />
+                  ))}
+                  <Brush
+                    dataKey="year"
+                    height={30}
+                    startIndex={years.indexOf(from)}
+                    endIndex={years.indexOf(to)}
+                    onChange={yearBrush}
+                    stroke="rgba(190,240,240,0.45)"
+                    fill="rgba(126,214,214,0.10)"
+                    travellerWidth={22}
+                    traveller={<RoundHandle />}
+                    tickFormatter={(v) => v}
+                  />
+                </LineChart>
+              ) : (
+                <BarChart data={yearData} margin={{ top: 8, right: 8, bottom: 4, left: -8 }}>
+                  <defs>
+                    {SPECIES.map((s) => (
+                      <linearGradient key={s.id} id={`b-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor={s.color} stopOpacity={0.92} />
+                        <stop offset="100%" stopColor={s.color} stopOpacity={0.45} />
+                      </linearGradient>
+                    ))}
+                  </defs>
+                  <CartesianGrid stroke="#FFFFFF" strokeOpacity={0.10} strokeDasharray="1 8" strokeLinecap="round" vertical={false} />
+                  <XAxis dataKey="year" {...axis} tickLine={false} />
+                  <YAxis
+                    {...axis}
+                    tickLine={false}
+                    domain={metric === "mix" ? [0, 1] : undefined}
+                    tickFormatter={(v) =>
+                      metric === "mix"
+                        ? `${Math.round(v * 100)}%`
+                        : v >= 1000
+                        ? `${v / 1000}k`
+                        : v
+                    }
+                  />
+                  <Tooltip content={<TipBox suffix="season" />} cursor={{ fill: "rgba(255,255,255,0.06)", radius: 14 }} />
+                  {shown.map((s, i) => (
+                    <Bar
+                      key={s.id}
+                      dataKey={s.id}
+                      stackId="a"
+                      fill={`url(#b-${s.id})`}
+                      stroke={`${s.color}66`}
+                      strokeWidth={1}
+                      radius={i === shown.length - 1 ? [12, 12, 4, 4] : [4, 4, 4, 4]}
+                      maxBarSize={46}
+                      isAnimationActive={animate}
+                    />
+                  ))}
+                  <Brush
+                    dataKey="year"
+                    height={30}
+                    startIndex={years.indexOf(from)}
+                    endIndex={years.indexOf(to)}
+                    onChange={yearBrush}
+                    stroke="rgba(190,240,240,0.45)"
+                    fill="rgba(126,214,214,0.10)"
+                    travellerWidth={22}
+                    traveller={<RoundHandle />}
+                    tickFormatter={(v) => v}
+                  />
+                </BarChart>
+              )}
+            </ResponsiveContainer>
+          </div>
+
+          {Object.keys(FIELD_NOTES).some((y) => range.includes(Number(y))) && (
+            <ul
+              style={{
+                listStyle: "none",
+                margin: "18px 6px 0",
+                padding: "16px 0 0",
+                borderTop: `1px solid rgba(255,255,255,0.10)`,
+                fontSize: 13,
+                color: T.muted,
+              }}
+            >
+              {Object.entries(FIELD_NOTES)
+                .filter(([y]) => range.includes(Number(y)))
+                .map(([y, note]) => (
+                  <li key={y} style={{ display: "flex", gap: 12, marginBottom: 6 }}>
+                    <span style={{ fontFamily: T.figure, fontSize: 15, color: T.sand }}>{y}</span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </Panel>
+
+        {/* Season shape */}
+        <Panel
+          title="Hatchlings Released"
+          note="Typical hatchlings entering the water each week, averaged across all seasons. Each species is measured from zero, so the two curves can be compared directly. Drag the handles under the chart to zoom into any stretch of weeks."
+        >
+          <div style={{ height: 320, filter: "drop-shadow(0 0 16px rgba(120,230,215,0.18))" }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={seasonData} margin={{ top: 8, right: 8, bottom: 4, left: -8 }}>
+                <defs>
+                  {SPECIES.map((s) => (
+                    <linearGradient key={s.id} id={`g-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={s.color} stopOpacity={0.42} />
+                      <stop offset="100%" stopColor={s.color} stopOpacity={0.02} />
+                    </linearGradient>
+                  ))}
+                </defs>
+                <CartesianGrid stroke="#FFFFFF" strokeOpacity={0.10} strokeDasharray="1 8" strokeLinecap="round" vertical={false} />
+                <XAxis
+                  dataKey="label"
+                  {...axis}
+                  tick={{ ...axis.tick, fontSize: 12 }}
+                  tickLine={false}
+                  interval={narrow ? 8 : 4}
+                  minTickGap={12}
+                />
+                <YAxis
+                  {...axis}
+                  tickLine={false}
+                  tickFormatter={(v) => (v >= 1000 ? `${v / 1000}k` : v)}
+                />
+                <Tooltip content={<TipBox suffix="average" raw />} cursor={{ stroke: "rgba(255,255,255,0.22)", strokeDasharray: "3 5" }} />
+                {[...shown]
+                  .sort((a, b) => {
+                    const total = (x) =>
+                      WEEKLY_AVERAGE.reduce((sum, w) => sum + (w[x.id] || 0), 0);
+                    return total(b) - total(a);   /* biggest first, so it sits behind */
+                  })
+                  .map((s) => (
+                  <Area
+                    key={s.id}
+                    type="monotone"
+                    dataKey={s.id}
+                    stroke={s.color}
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill={`url(#g-${s.id})`}
+                    isAnimationActive={animate}
+                  />
+                ))}
+                <Brush
+                  dataKey="label"
+                  height={32}
+                  startIndex={weekWindow[0]}
+                  endIndex={weekWindow[1]}
+                  onChange={(e) =>
+                    e?.startIndex != null &&
+                    e?.endIndex != null &&
+                    setWeekWindow([e.startIndex, e.endIndex])
+                  }
+                  stroke="rgba(190,240,240,0.45)"
+                  fill="rgba(126,214,214,0.10)"
+                  travellerWidth={22}
+                  traveller={<RoundHandle />}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 10,
+              padding: "14px 6px 2px",
+            }}
+          >
+            <span style={{ fontFamily: T.label, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted }}>
+              Showing
+            </span>
+            <span style={{ fontFamily: T.figure, fontSize: 16 }}>
+              {weekLabel(weekWindow[0])} to {weekLabel(weekWindow[1])}
+            </span>
+            <span style={{ color: T.muted, fontSize: 13 }}>
+              ({weekWindow[1] - weekWindow[0] + 1} weeks)
+            </span>
+            {weekZoomed && (
+              <button
+                className="tl-btn"
+                onClick={() => setWeekWindow([0, lastWeek])}
+                style={{
+                  ...GLASS_THIN,
+                  borderRadius: T.r.pill,
+                  color: T.sand,
+                  padding: "7px 14px",
+                  fontFamily: T.body,
+                  fontSize: 13,
+                  marginLeft: "auto",
+                }}
+              >
+                Show the full year
+              </button>
+            )}
+          </div>
+        </Panel>
+
+
+        {/* Season comparison */}
+        <Panel
+          title="Every season, laid over each other"
+          note="One line per season, aligned by week of the year, so you can see whether a peak arrived early or late. Tap a year to pull it forward or push it back. Counts both species together."
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 8,
+              padding: "0 6px 16px",
+            }}
+          >
+            {seasonYears.map((y) => {
+              const on = isPicked(y);
+              return (
+                <button
+                  key={y}
+                  className="tl-btn"
+                  onClick={() => togglePicked(y)}
+                  aria-pressed={on}
+                  title={on ? `Hide ${y}` : `Compare ${y}`}
+                  style={{
+                    ...GLASS_THIN,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 9,
+                    border: `1px solid ${on ? `${yearColor(y)}` : "rgba(255,255,255,0.09)"}`,
+                    background: on ? `${yearColor(y)}2E` : "rgba(255,255,255,0.03)",
+                    borderRadius: T.r.pill,
+                    padding: "8px 15px",
+                    fontFamily: T.figure,
+                    fontSize: 16,
+                    color: on ? T.sand : T.muted,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 16,
+                      height: 3,
+                      borderRadius: 3,
+                      background: on ? yearColor(y) : "rgba(255,255,255,0.25)",
+                      boxShadow: on ? `0 0 8px ${yearColor(y)}` : "none",
+                    }}
+                    aria-hidden
+                  />
+                  {y}
+                </button>
+              );
+            })}
+
+            <span style={{ display: "flex", gap: 8, marginLeft: "auto" }}>
+              <button
+                className="tl-btn"
+                onClick={() => setPicked(null)}
+                style={{
+                  ...GLASS_THIN,
+                  borderRadius: T.r.pill,
+                  color: T.sand,
+                  padding: "8px 14px",
+                  fontFamily: T.body,
+                  fontSize: 13,
+                }}
+              >
+                All seasons
+              </button>
+              <button
+                className="tl-btn"
+                onClick={() => setPicked([seasonYears[seasonYears.length - 1]])}
+                style={{
+                  ...GLASS_THIN,
+                  borderRadius: T.r.pill,
+                  color: T.sand,
+                  padding: "8px 14px",
+                  fontFamily: T.body,
+                  fontSize: 13,
+                }}
+              >
+                Just the latest
+              </button>
+            </span>
+          </div>
+
+          <div style={{ height: 360, filter: "drop-shadow(0 0 12px rgba(120,230,215,0.14))" }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={compareData} margin={{ top: 8, right: 8, bottom: 4, left: -8 }}>
+                <CartesianGrid stroke="#FFFFFF" strokeOpacity={0.10} strokeDasharray="1 8" strokeLinecap="round" vertical={false} />
+                <XAxis
+                  dataKey="label"
+                  {...axis}
+                  tick={{ ...axis.tick, fontSize: 12 }}
+                  tickLine={false}
+                  interval={narrow ? 8 : 4}
+                  minTickGap={12}
+                />
+                <YAxis
+                  {...axis}
+                  tickLine={false}
+                  tickFormatter={(v) => (v >= 1000 ? `${v / 1000}k` : v)}
+                />
+                <Tooltip
+                  content={<TipBox raw />}
+                  cursor={{ stroke: "rgba(255,255,255,0.22)", strokeDasharray: "3 5" }}
+                />
+                {seasonYears.map((y) => {
+                  const on = isPicked(y);
+                  return (
+                    <Line
+                      key={y}
+                      type="monotone"
+                      dataKey={String(y)}
+                      name={String(y)}
+                      stroke={on ? yearColor(y) : "#BFE9E6"}
+                      strokeWidth={on ? (soloed ? 3.5 : 2.4) : 1}
+                      strokeOpacity={on ? 1 : 0.16}
+                      strokeLinecap="round"
+                      dot={false}
+                      activeDot={on ? { r: 5, strokeWidth: 0 } : false}
+                      tooltipType={on ? "rect" : "none"}
+                      isAnimationActive={animate}
+                    />
+                  );
+                })}
+                <Brush
+                  dataKey="label"
+                  height={32}
+                  startIndex={compareWindow[0]}
+                  endIndex={compareWindow[1]}
+                  onChange={(e) =>
+                    e?.startIndex != null &&
+                    e?.endIndex != null &&
+                    setCompareWindow([e.startIndex, e.endIndex])
+                  }
+                  stroke="rgba(190,240,240,0.45)"
+                  fill="rgba(126,214,214,0.10)"
+                  travellerWidth={22}
+                  traveller={<RoundHandle />}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
+          <p style={{ color: T.muted, fontSize: 13, margin: "14px 6px 2px" }}>
+            {soloed
+              ? `Showing ${pickedYears[0]} against the other seasons, drawn faintly behind it.`
+              : pickedYears.length === seasonYears.length
+              ? "All seasons in the selected range. Tap any year to compare a smaller set."
+              : `Comparing ${pickedYears.join(", ")}. The remaining seasons stay faint for context.`}
+          </p>
+        </Panel>
+
+        <p
+          style={{
+            fontFamily: T.body,
+            fontSize: 12,
+            color: T.muted,
+            marginTop: 28,
+            lineHeight: 1.7,
+          }}
+        >
+          Placeholder figures. Replace ANNUAL_RECORDS and WEEKLY_AVERAGE at the top of this
+          file with the beach's own records, then add the source and survey method here.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- small pieces ---------- */
+
+function Label({ children }) {
+  return (
+    <div
+      style={{
+        fontFamily: T.label,
+        fontSize: 11,
+        letterSpacing: "0.18em",
+        textTransform: "uppercase",
+        color: T.muted,
+        marginBottom: 9,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function YearSelect({ value, options, onChange }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      style={{
+        ...GLASS_THIN,
+        color: T.sand,
+        borderRadius: T.r.pill,
+        padding: "8px 14px",
+        fontFamily: T.figure,
+        fontSize: 15,
+      }}
+    >
+      {options.map((y) => (
+        <option key={y} value={y} style={{ background: T.ink, color: T.sand }}>
+          {y}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function Stat({ label, value }) {
+  return (
+    <div
+      style={{
+        ...GLASS,
+        borderRadius: T.r.md,
+        padding: "20px 20px",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: T.label,
+          fontSize: 11,
+          letterSpacing: "0.14em",
+          textTransform: "uppercase",
+          color: T.muted,
+          marginBottom: 10,
+        }}
+      >
+        {label}
+      </div>
+      <div style={{ fontFamily: T.figure, fontSize: 31, lineHeight: 1.05 }}>{value}</div>
+    </div>
+  );
+}
+
+function Panel({ title, note, children }) {
+  return (
+    <section style={{ marginBottom: 22 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "baseline",
+          gap: 12,
+          marginBottom: 12,
+        }}
+      >
+        <h2
+          style={{
+            fontFamily: T.display,
+            fontWeight: 400,
+            fontSize: 20,
+            margin: 0,
+          }}
+        >
+          {title}
+        </h2>
+      </div>
+      {note && (
+        <p style={{ color: "#B9D6D4", fontSize: 13, margin: "0 0 14px", maxWidth: 620 }}>{note}</p>
+      )}
+      <div
+        style={{
+          ...GLASS,
+          borderRadius: T.r.lg,
+          padding: "20px 14px 14px",
+        }}
+      >
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- mount, and keep the embedding frame the right height ---------- */
+createRoot(document.getElementById("root")).render(<TurtleHatchingDashboard />);
+
+let lastH = 0;
+function reportHeight() {
+  /* measure the content itself, not the viewport, so the height can go down
+     as well as up */
+  const root = document.getElementById("root");
+  const h = Math.ceil(root.getBoundingClientRect().height) + 8;
+  if (Math.abs(h - lastH) < 3) return;
+  lastH = h;
+  if (window.parent !== window) window.parent.postMessage({ damasChartHeight: h }, "*");
+}
+window.addEventListener("load", reportHeight);
+setInterval(reportHeight, 700);
+</script>
+</body>
+</html>

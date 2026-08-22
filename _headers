@@ -1,0 +1,5 @@
+# Tell browsers to re-check with the server every time rather than reusing
+# an old copy. Without this, a phone can keep showing a previous version of
+# the site long after a new one has been published.
+/*
+  Cache-Control: public, max-age=0, must-revalidate

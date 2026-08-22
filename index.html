@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damas Tortugas — Sea turtle conservation in Costa Rica</title>
+<meta name="description" content="Damas Tortugas protects sea turtles and their habitats on the Pacific coast of Costa Rica through research, education and community action.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- ===================== ICON LIBRARY (hidden) ===================== -->
+<svg style="display:none" aria-hidden="true">
+  <!-- Sea turtle: shell scutes, tapered head, four swept flippers -->
+  <symbol id="i-turtle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 6.4c-3.2 0-5.4 2.3-5.4 5.2 0 2.8 2.3 4.9 5.4 4.9s5.4-2.1 5.4-4.9c0-2.9-2.2-5.2-5.4-5.2z"/>
+    <path d="M29.7 10.6h.02M34.3 10.6h.02"/>
+    <path d="M29.6 14.6c1.6.9 3.2.9 4.8 0"/>
+    <path d="M20.8 23.4c-3.9-3.6-9.7-6-13.4-4.6-3.3 1.2-2.5 5.3 1.4 8.1 3 2.2 7.1 3.5 10.3 3.7"/>
+    <path d="M43.2 23.4c3.9-3.6 9.7-6 13.4-4.6 3.3 1.2 2.5 5.3-1.4 8.1-3 2.2-7.1 3.5-10.3 3.7"/>
+    <path d="M23.6 45.8c-2.7 3.6-4.7 8.2-3.3 10.3 1.4 2 4.9.3 6.9-3.4 1-1.8 1.6-3.8 1.9-5.3"/>
+    <path d="M40.4 45.8c2.7 3.6 4.7 8.2 3.3 10.3-1.4 2-4.9.3-6.9-3.4-1-1.8-1.6-3.8-1.9-5.3"/>
+    <path d="M32 15.2c8.8 0 15.7 7.5 15.7 17.6C47.7 43.4 40.8 51 32 51s-15.7-7.6-15.7-18.2c0-10.1 6.9-17.6 15.7-17.6z"/>
+    <path d="M32 19.4c6.5 0 11.6 5.8 11.6 13.5S38.5 46.6 32 46.6s-11.6-5.9-11.6-13.7S25.5 19.4 32 19.4z"/>
+    <path d="M27.5 22.6 32 20.7l4.5 1.9v5.2L32 29.6l-4.5-1.8z"/>
+    <path d="M27.3 29.9 32 28l4.7 1.9v6.2L32 38.1l-4.7-1.9z"/>
+    <path d="M27.8 38.2 32 36.5l4.2 1.7v4.9L32 45l-4.2-1.9z"/>
+    <path d="M21.3 26.6c1.8-1.8 3.7-3.2 5.8-4.3v5.5c-2 1.1-3.9 2.4-5.5 4z"/>
+    <path d="M20.6 33.7c1.7-1.7 3.7-3.2 5.9-4.4v6.4c-2.1 1.2-4 2.7-5.7 4.4z"/>
+    <path d="M42.7 26.6c-1.8-1.8-3.7-3.2-5.8-4.3v5.5c2 1.1 3.9 2.4 5.5 4z"/>
+    <path d="M43.4 33.7c-1.7-1.7-3.7-3.2-5.9-4.4v6.4c2.1 1.2 4 2.7 5.7 4.4z"/>
+  </symbol>
+
+  <!-- Nesting beach: leaning palm, dune, breaking surf -->
+  <symbol id="i-beach" viewBox="-3 2 58 58" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- fronds: arched blades that droop at the tips -->
+    <path d="M27 21 Q16.0 20.6 6 26 Q17.7 27.6 27 21"/>
+    <path d="M27 21 Q16.8 24.1 6 26"/>
+    <path d="M27 21 Q19.2 25.3 11 37 Q24.3 30.4 27 21"/>
+    <path d="M27 21 Q21.7 27.8 11 37"/>
+    <path d="M27 21 Q23.3 9.1 21 9 Q16.9 12.3 27 21"/>
+    <path d="M27 21 Q20.1 10.7 21 9"/>
+    <path d="M27 21 Q38.1 14.6 37 10 Q32.8 9.7 27 21"/>
+    <path d="M27 21 Q35.5 12.1 37 10"/>
+    <path d="M27 21 Q36.2 27.1 48 27 Q38.2 20.1 27 21"/>
+    <path d="M27 21 Q37.2 23.6 48 27"/>
+    <path d="M27 21 Q30.3 30.1 43 38 Q35.5 25.1 27 21"/>
+    <path d="M27 21 Q32.9 27.6 43 38"/>
+    <circle cx="24.4" cy="25.4" r="1.5"/>
+    <circle cx="29.8" cy="25.8" r="1.5"/>
+    <path d="M26.6 24.2C27.4 32 28.8 40 31.4 47.6"/>
+    <path d="M30.4 24.4C31.2 32 32.4 40 34.8 47.6"/>
+    <path d="M27.3 29.4h3.5M28 34.4h3.5M28.9 39.4h3.5M29.9 44.2h3.6"/>
+    <path d="M5 47.8c5.4-4.6 12-7 19.4-7 7.2 0 13.8 2.4 19.2 6.9"/>
+    <path d="M3 53c3.9-3.6 7.9-3.6 11.8 0s7.9 3.6 11.8 0 7.9-3.6 11.8 0 7.9 3.6 11.8 0"/>
+    <path d="M7 58.2c3.6-3.2 7.2-3.2 10.8 0s7.2 3.2 10.8 0 7.2-3.2 10.8 0"/>
+  </symbol>
+
+  <!-- Research: microscope with curved arm and slide on the stage -->
+  <symbol id="i-micro" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28.6 8.4h6.8c1 0 1.8.8 1.8 1.8v4.4H26.8v-4.4c0-1 .8-1.8 1.8-1.8z"/>
+    <path d="M27.2 14.6h9.6l-1.3 9.8c-.2 1.5-1.5 2.6-3 2.6h-1c-1.5 0-2.8-1.1-3-2.6z"/>
+    <path d="M32 27v3.6"/>
+    <path d="M23.4 30.8h17.2"/>
+    <path d="M26.6 34.6h11"/>
+    <path d="M37.6 13.4c6.4 2.4 10.3 8.7 9.4 15.5-.8 5.8-4.9 10.5-10.4 12.1"/>
+    <path d="M19.6 52.4c.4-5.4 5.8-9.6 12.4-9.6s12 4.2 12.4 9.6"/>
+    <path d="M13.6 56.4c4.6-1.6 11.2-2.4 18.4-2.4s13.8.8 18.4 2.4"/>
+  </symbol>
+
+  <!-- Community: three figures, front one closest -->
+  <symbol id="i-people" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 12.6c3.8 0 6.8 3.1 6.8 6.9s-3 6.9-6.8 6.9-6.8-3.1-6.8-6.9 3-6.9 6.8-6.9z"/>
+    <path d="M20.2 46.6c0-5 2.6-9.2 6.6-11.1 3.4-1.6 7-1.6 10.4 0 4 1.9 6.6 6.1 6.6 11.1"/>
+    <path d="M13.4 20.4c2.9 0 5.3 2.4 5.3 5.4s-2.4 5.4-5.3 5.4-5.3-2.4-5.3-5.4 2.4-5.4 5.3-5.4z"/>
+    <path d="M4.2 44.6c.2-4.6 3.2-8.2 7.4-9.2 1.4-.3 2.8-.3 4.2 0"/>
+    <path d="M50.6 20.4c2.9 0 5.3 2.4 5.3 5.4s-2.4 5.4-5.3 5.4-5.3-2.4-5.3-5.4 2.4-5.4 5.3-5.4z"/>
+    <path d="M59.8 44.6c-.2-4.6-3.2-8.2-7.4-9.2-1.4-.3-2.8-.3-4.2 0"/>
+  </symbol>
+
+  <!-- Protected beaches: pin over surf, inside a ring -->
+  <symbol id="i-pin" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="27.4"/>
+    <path d="M32 15.6c-5 0-9 4-9 9.1 0 5.4 5.5 12 8.2 14.9.4.5 1.2.5 1.6 0 2.7-2.9 8.2-9.5 8.2-14.9 0-5.1-4-9.1-9-9.1z"/>
+    <circle cx="32" cy="24.4" r="3.3"/>
+    <path d="M14.6 44.6c3.5-3.2 7-3.2 10.5 0s7 3.2 10.5 0 7-3.2 10.5 0 2.9 1.3 3.3 1.6"/>
+    <path d="M17.6 50.6c3-2.8 6-2.8 9 0s6 2.8 9 0 6-2.8 9 0"/>
+  </symbol>
+
+  <!-- Seasons: calendar with a nest marked -->
+  <symbol id="i-cal" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.4 15.6h37.2c2.6 0 4.6 2.1 4.6 4.6v30.4c0 2.6-2 4.6-4.6 4.6H13.4c-2.6 0-4.6-2-4.6-4.6V20.2c0-2.5 2-4.6 4.6-4.6z"/>
+    <path d="M8.8 26.6h46.4"/>
+    <path d="M21.4 9.4v10M42.6 9.4v10"/>
+    <circle cx="22.6" cy="35.6" r="2.2"/>
+    <circle cx="32" cy="35.6" r="2.2"/>
+    <circle cx="41.4" cy="35.6" r="2.2"/>
+    <circle cx="22.6" cy="45.4" r="2.2"/>
+    <path d="M32 41.6c2.9 0 5.2 2.4 5.2 5.4s-2.3 5.4-5.2 5.4-5.2-2.4-5.2-5.4 2.3-5.4 5.2-5.4z"/>
+  </symbol>
+
+  <!-- Partners: globe with coastline and latitudes -->
+  <symbol id="i-globe" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="25.6"/>
+    <path d="M6.6 32h50.8"/>
+    <path d="M10.4 20.4c6.4 3 14 4.6 21.6 4.6s15.2-1.6 21.6-4.6"/>
+    <path d="M10.4 43.6c6.4-3 14-4.6 21.6-4.6s15.2 1.6 21.6 4.6"/>
+    <path d="M32 6.4c5.6 6.8 8.4 15.4 8.4 25.6S37.6 50.8 32 57.6"/>
+    <path d="M32 6.4c-5.6 6.8-8.4 15.4-8.4 25.6S26.4 50.8 32 57.6"/>
+  </symbol>
+
+  <!-- Support: hand-drawn heart -->
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.4c-.4 0-5-3-7.7-6.8C2.5 10.9 3 7.6 5.4 6.2c2.2-1.3 5 0 6.6 2.3 1.6-2.3 4.4-3.6 6.6-2.3 2.4 1.4 2.9 4.7.9 7.4-2.6 3.8-7.1 6.8-7.5 6.8z"/>
+  </symbol>
+
+  <!-- Give: parcel with a soft ribbon -->
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 9.2h14.8c.9 0 1.6.7 1.6 1.6v8.6c0 .9-.7 1.6-1.6 1.6H4.6c-.9 0-1.6-.7-1.6-1.6v-8.6c0-.9.7-1.6 1.6-1.6z"/>
+    <path d="M3 13.2h18M12 9.2v12"/>
+    <path d="M12 9.2C10.6 6.5 8.7 5 7.4 5.6c-1.2.6-1 2.4.6 3.1.9.4 2.4.5 4 .5z"/>
+    <path d="M12 9.2c1.4-2.7 3.3-4.2 4.6-3.6 1.2.6 1 2.4-.6 3.1-.9.4-2.4.5-4 .5z"/>
+  </symbol>
+
+  <!-- Ocean: turtle silhouette above swell -->
+  <symbol id="i-wave" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 30.4c5.3-6.4 10.7-6.4 16 0s10.7 6.4 16 0 10.7-6.4 16 0 6.4 3.2 8 1.6"/>
+    <path d="M4 38.4c5.3-6.4 10.7-6.4 16 0s10.7 6.4 16 0 10.7-6.4 16 0"/>
+    <path d="M22.6 5.6c4.6 0 8.2 3.8 8.2 9s-3.6 9-8.2 9-8.2-3.8-8.2-9 3.6-9 8.2-9z"/>
+    <path d="M14.8 11.4c-2.4-1.6-5.2-2.2-6.8-1.2-1.4.9-.8 2.8 1.2 4"/>
+    <path d="M30.4 11.4c2.4-1.6 5.2-2.2 6.8-1.2 1.4.9.8 2.8-1.2 4"/>
+    <path d="M31 9.8c2.6-2.6 5.8-3 8.2-1"/>
+  </symbol>
+
+  <symbol id="i-arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15M13.2 6.2 19 12l-5.8 5.8"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9.6"/><path d="M9.9 8.3c0-.4.4-.6.7-.4l5.2 3.6c.3.2.3.7 0 .9l-5.2 3.6c-.3.2-.7 0-.7-.4z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 8.2h2.8V4.6h-2.9a3.9 3.9 0 0 0-3.9 3.9V11H7.4v3.6h2.6V21h3.6v-6.4h2.6l.5-3.6h-3.1V9.3c0-.6.4-1.1 1-1.1z"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.4 20.6l1.3-4.6A8.3 8.3 0 1 1 8 19.3z"/>
+    <path d="M8.9 8.2c.3-.1.6 0 .8.3l.8 1.4c.1.3.1.6-.1.8l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.3.2.1.5.1.6-.1l.6-.5c.2-.2.5-.2.8-.1l1.4.8c.3.2.4.5.3.8-.2.8-1 1.4-1.9 1.3-2.9-.3-5.2-2.6-5.5-5.5-.1-.9.5-1.7 1.3-1.9z"/>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.4" y="5" width="19.2" height="14" rx="3.4"/><path d="M3.6 7.6 11 13.2c.6.5 1.4.5 2 0l7.4-5.6"/>
+  </symbol>
+</svg>
+
+<!-- ===================== HEADER ===================== -->
+<header id="hdr">
+  <div class="wrap navbar">
+    <a href="#home" class="mark" data-go="home">
+      <svg><use href="#i-turtle"/></svg>
+      <span class="mark-txt"><strong>DAMAS</strong><span>TORTUGAS</span></span>
+    </a>
+
+    <div class="langswitch" role="group" aria-label="Choose language / Elegir idioma">
+      <svg class="globe" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-globe"/></svg>
+      <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang-btn="es" aria-pressed="false" lang="es">ES</button>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="menu" id="menu">
+      <li><a href="#home" data-go="home" class="on">Home</a></li>
+      <li><a href="#about" data-go="home" data-scroll="about-story">About us</a></li>
+      <li><a href="#work" data-go="work">Our work</a></li>
+      <li>
+        <button class="top" id="spBtn" aria-expanded="false">Turtles
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+        <ul class="drop" id="spDrop">
+          <li><a href="#turtles" data-go="turtles" data-sp="olive">Olive ridley</a></li>
+          <li><a href="#turtles" data-go="turtles" data-sp="green">Green turtle</a></li>
+          <li><a href="#turtles" data-go="turtles">Nesting season</a></li>
+        </ul>
+      </li>
+      <li><a href="#data" data-go="data">Interactive Data</a></li>
+      <li><a href="#involved" data-go="involved">Get involved</a></li>
+      <li><a href="#news" data-go="news">News</a></li>
+      <li><a href="#contact" data-go="contact">Contact</a></li>
+      <li><a href="#donate" data-go="donate" class="give">Donate <svg width="15" height="15"><use href="#i-heart"/></svg></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<section class="page live" id="p-home">
+
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="grad"></div>
+        <!-- >>> EDIT — the hero picture.
+             To use a different photo, save it next to this file as hero.jpg
+             and change the src below to   src="hero.jpg"   -->
+        <div class="hero-art float">
+          <img class="turtle" alt="Green sea turtle swimming over a reef"
+               fetchpriority="high" decoding="async" srcset="images/hero-turtle-sm.webp 1x, images/hero-turtle.webp 2x" sizes="(max-width:1024px) 100vw, 100vw" src="images/hero-turtle.webp">
+        </div>
+      <div class="hero-scrim"></div>
+      <div class="rays" id="rays"></div>
+      <div class="motes" id="motes"></div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <div class="hero-inner wrap">
+      <div class="hero-grid">
+
+        <div class="slides" id="slides">
+          <!-- >>> EDIT — the four rotating hero messages -->
+          <article class="slide on">
+            <span class="eyebrow">Protect our oceans</span>
+            <h1 class="h-xl">Today for<br>tomorrow</h1>
+            <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+            <p class="lede">Damas Tortugas is dedicated to the protection of sea turtles and their habitats through research, education and community action.</p>
+            <div class="hero-cta">
+              <a href="#about" data-go="home" data-scroll="about-story" class="btn btn-solid">Learn our mission <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+              <button type="button" class="btn btn-ghost" id="watchBtn">Watch video <svg width="17" height="17"><use href="#i-play"/></svg></button>
+            </div>
+          </article>
+
+          <article class="slide">
+            <span class="eyebrow">Every nest counts</span>
+            <h1 class="h-xl">One beach,<br>one season</h1>
+            <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+            <p class="lede">Night patrols reach the nests before poachers do. The eggs are moved to a protected hatchery, incubated, and the hatchlings released to the sea.</p>
+            <div class="hero-cta">
+              <a href="#work" data-go="work" class="btn btn-solid">See the work <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+            </div>
+          </article>
+
+          <article class="slide">
+            <span class="eyebrow">The turtles we protect</span>
+            <h1 class="h-xl">Know the<br>turtles</h1>
+            <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+            <p class="lede">Olive ridley and green turtles both nest along this stretch of the Pacific. Each one needs something different from us.</p>
+            <div class="hero-cta">
+              <a href="#turtles" data-go="turtles" class="btn btn-solid">Meet them <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+            </div>
+          </article>
+
+          <article class="slide">
+            <span class="eyebrow">Join a patrol</span>
+            <h1 class="h-xl">Walk the<br>beach with us</h1>
+            <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+            <p class="lede">Volunteers are the reason the patrol runs seven nights a week. No experience needed, only a willingness to be awake at 2am.</p>
+            <div class="hero-cta">
+              <a href="#involved" data-go="involved" class="btn btn-solid">Get involved <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <div class="give-card">
+        <svg><use href="#i-wave"/></svg>
+        <div>
+          <p>Every donation helps protect nesting beaches, support research and save lives.</p>
+          <a href="#donate" data-go="donate" class="tlink">Donate now <svg class="arw" width="14" height="14"><use href="#i-arw"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <a href="#impact" class="scroll-hint">
+      <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+      Scroll to explore
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9l7 7 7-7"/></svg>
+    </a>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 46c180-40 340 24 520 24s280-58 460-58 280 46 460 22v56H0z" fill="#001127"/>
+    <path d="M0 62c180-40 340 22 520 22s280-54 460-54 280 44 460 20" fill="none" stroke="#08c2c1" stroke-opacity=".28" stroke-width="1.6"/>
+  </svg>
+  <!-- impact -->
+  <section class="band band-deep" id="impact">
+    <div class="wrap">
+      <div class="center rv">
+        <h2 class="eyebrow" style="font-size:.9rem;letter-spacing:.3em">Our impact</h2>
+        <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+      </div>
+      <div class="pillars">
+        <!-- >>> EDIT — the four pillars -->
+        <div class="pillar rv"><svg><use href="#i-beach"/></svg><h3 class="h-md">Protect habitats</h3>
+          <p>We conserve critical nesting beaches and marine habitats for sea turtles to thrive.</p>
+          <a href="#work" data-go="work" class="tlink">Learn more <svg class="arw" width="14" height="14"><use href="#i-arw"/></svg></a></div>
+        <div class="pillar rv"><svg><use href="#i-turtle"/></svg><h3 class="h-md">Rescue the nests</h3>
+          <p>We reach nests before poachers do, move the eggs to a protected hatchery, and release the hatchlings.</p>
+          <a href="#work" data-go="work" class="tlink">Learn more <svg class="arw" width="14" height="14"><use href="#i-arw"/></svg></a></div>
+        <div class="pillar rv"><svg><use href="#i-micro"/></svg><h3 class="h-md">On the ground research</h3>
+          <p>We support scientific research to better understand and protect sea turtle populations.</p>
+          <a href="#work" data-go="work" class="tlink">Learn more <svg class="arw" width="14" height="14"><use href="#i-arw"/></svg></a></div>
+        <div class="pillar rv"><svg><use href="#i-people"/></svg><h3 class="h-md">Educate communities</h3>
+          <p>We empower local communities and visitors through education, outreach and collaboration.</p>
+          <a href="#involved" data-go="involved" class="tlink">Learn more <svg class="arw" width="14" height="14"><use href="#i-arw"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- stats -->
+  <div class="statband">
+    <div class="wrap statgrid" id="stats">
+      <!-- >>> EDIT — replace these four numbers with his real figures -->
+      <div class="stat"><svg><use href="#i-pin"/></svg><div><b data-count="7" data-suffix="km">0</b><span>Of beach monitored</span></div></div>
+      <div class="stat"><svg><use href="#i-turtle"/></svg><div><b data-count="50000" data-suffix="+">0</b><span>Hatchlings released</span></div></div>
+      <div class="stat"><svg><use href="#i-cal"/></svg><div><b data-count="12">0</b><span>Years of conservation</span></div></div>
+      <div class="stat"><svg><use href="#i-globe"/></svg><div><b data-count="2000" data-suffix="+">0</b><span>Visitors</span></div></div>
+    </div>
+  </div>
+
+  <!-- about -->
+  <section class="band band-mid" id="about-story">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">About us</span>
+        <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+        <h2 class="h-lg">The person behind the patrol</h2>
+      </div>
+      <div class="split">
+        <div class="prose rv">
+          <!-- >>> EDIT — replace with his real story from your meeting -->
+          <p>Damas Tortugas began with one person walking one beach at night, counting nests that nobody else was counting. It is still built on that: showing up, night after night, through the season.</p>
+          <p>Today the project runs nightly patrols across the nesting season. Nests are found and the eggs collected before poachers can take them, then reburied in a protected hatchery to incubate. When they emerge, the hatchlings are released to the sea. Everything is recorded.</p>
+          <p>The work sits alongside the community rather than apart from it. School groups come to releases, and people living and working along the coast pass on what they see.</p>
+          <a href="#work" data-go="work" class="tlink" style="margin-top:6px">See how it works <svg class="arw" width="14" height="14"><use href="#i-arw"/></svg></a>
+        </div>
+        <div class="tiles rv" style="grid-template-columns:1fr">
+          <div class="tile"><h4>Where we work</h4><p>The Pacific coast of Costa Rica, on beaches near Damas and the Manuel Antonio area. Exact nesting sites are kept off the public site to protect them.</p></div>
+          <div class="tile"><h4>What we record</h4><p>Nest location and depth, clutch size, collection details, incubation length, hatch success and hatchling counts.</p></div>
+          <div class="tile"><h4>Who we work with</h4><p>Local people along this stretch of coast, and school groups who come to see releases.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- release film -->
+  <section class="filmband">
+    <div class="film">
+      <video
+        src="turtle-to-sea.mp4"
+        poster="images/video-poster.webp"
+        autoplay muted loop playsinline preload="metadata"
+        aria-label="A hatchling crawling down the sand and into the sea"></video>
+    </div>
+  </section>
+
+  <!-- the record -->
+  <section class="band band-mid" id="record" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">The record</span>
+        <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+        <h2 class="h-lg">Season by season</h2>
+        <span class="livetag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 5-6"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg> Interactive charts</span>
+        <p class="muted" style="max-width:56ch">These charts respond to you. Switch between species, change what is being measured, and choose which seasons to compare. Tap or hover any point on a chart to see the exact figure behind it.</p>
+      </div>
+    </div>
+    <div class="dashwrap">
+      <iframe class="dashframe" data-src="dashboard.html" title="Nesting record charts"
+              scrolling="no"></iframe>
+      <div class="dashfall" hidden>
+        <p>The charts are not loading inside this page.</p>
+        <p><a href="dashboard.html">Open the charts on their own page</a></p>
+      </div>
+      <p class="dashlink"><a href="dashboard.html">Open the charts on their own page</a></p>
+      <noscript><p class="wrap muted">The charts need JavaScript.</p></noscript>
+    </div>
+  </section>
+
+  <!-- how you can help -->
+  <section class="band band-deep">
+    <div class="wrap help">
+      <div class="rv" style="display:grid;gap:16px;justify-items:start">
+        <span class="eyebrow">How you can help</span>
+        <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+        <h2 class="h-lg">Small actions<br>create big waves.</h2>
+        <p class="lede">There are many ways to be part of the solution. Your actions today build a better future for our oceans and the turtles that call them home.</p>
+        <a href="#involved" data-go="involved" class="btn btn-solid">Get involved <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+      </div>
+
+      <div class="cards">
+        <!-- >>> EDIT — to change a card photo, replace the file in the images folder,
+             keeping the same name, or point the src and srcset at a new one. -->
+        <a href="#involved" data-go="involved" class="card rv">
+          <div class="photo"><img alt="Volunteers reburying rescued eggs in the protected hatchery" loading="lazy" decoding="async" srcset="images/card-volunteer-sm.webp 1x, images/card-volunteer.webp 2x" sizes="(max-width:1080px) 92vw, 330px" src="images/card-volunteer.webp">
+            <div class="badge"><svg><use href="#i-heart"/></svg></div>
+          </div>
+          <div class="body">
+            <h4>Volunteer</h4>
+            <p>Join our on-the-ground conservation efforts.</p>
+          </div>
+          <svg class="go" width="20" height="20"><use href="#i-arw"/></svg>
+        </a>
+
+        <a href="#donate" data-go="donate" class="card rv">
+          <div class="photo"><img alt="The track of an adult female turtle coming ashore to nest at dawn" loading="lazy" decoding="async" srcset="images/card-track-sm.webp 1x, images/card-track.webp 2x" sizes="(max-width:1080px) 92vw, 330px" src="images/card-track.webp">
+            <div class="badge"><svg><use href="#i-gift"/></svg></div>
+          </div>
+          <div class="body">
+            <h4>Donate</h4>
+            <p>Your support fuels research, protection and education.</p>
+          </div>
+          <svg class="go" width="20" height="20"><use href="#i-arw"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<!-- ===================== WORK ===================== -->
+<section class="page" id="p-work">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">Our work</span>
+    <h1 class="h-lg" style="margin-top:12px">What actually happens on the beach</h1>
+  </div></div>
+  <section class="band band-deep"><div class="wrap">
+    <figure class="shottall rv">
+      <img alt="The track of an adult female turtle leading up the beach at dawn"
+           loading="lazy" decoding="async" srcset="images/track-tall-sm.webp 1x, images/track-tall.webp 2x" sizes="(max-width:760px) 92vw, 320px" src="images/track-tall.webp">
+      <figcaption>The track of an adult female coming ashore to nest. Patrols follow these up the beach to find the nest before anyone else does.</figcaption>
+    </figure>
+    <div class="tiles rv">
+      <div class="tile"><h4>Night patrols</h4><p>Teams walk marked sectors from dusk until dawn through the season, finding nesting females and recording each encounter without lights or flash.</p></div>
+      <div class="tile"><h4>Reaching the nest first</h4><p>Poaching is the main threat here. Eggs are collected within hours of being laid and reburied in a protected hatchery at the same depth and orientation, so they incubate as they would on the beach.</p></div>
+      <div class="tile"><h4>Hatchery care</h4><p>Every nest is logged, screened and checked daily through the roughly fifty days of incubation, safe from poachers and predators.</p></div>
+      <div class="tile"><h4>Monitoring &amp; reporting</h4><p>Strandings, injuries and entangled turtles are recorded and reported to qualified wildlife specialists and veterinarians, who take over from there. The project&rsquo;s job is to spot it, document it and get the right people there fast.</p></div>
+      <div class="tile"><h4>Release</h4><p>Hatchlings are released at the water&rsquo;s edge so they make the crawl themselves. From there they are on their own. The work is about getting as many as possible to that point.</p></div>
+      <div class="tile"><h4>The record</h4><p>Clutch size, incubation length and hatch success are logged for every nest, season after season, building a picture of how the beach is doing.</p></div>
+      <div class="tile"><h4>Education</h4><p>School visits and dawn releases open to groups, plus talks for visitors staying nearby who want to understand what they are seeing.</p></div>
+    </div>
+
+
+    <div class="pairshots rv">
+      <figure>
+        <img alt="A nesting female dropping eggs into the chamber she has dug"
+             loading="lazy" decoding="async"
+             srcset="images/nest-laying-sm.webp 1x, images/nest-laying.webp 2x"
+             sizes="(max-width:760px) 92vw, 46vw" src="images/nest-laying.webp">
+        <figcaption>A female drops her clutch into the chamber she has dug. Patrols wait until she is in this state before approaching.</figcaption>
+      </figure>
+      <figure>
+        <img alt="An opened nest showing a full clutch of eggs in the sand"
+             loading="lazy" decoding="async"
+             srcset="images/nest-eggs-sm.webp 1x, images/nest-eggs.webp 2x"
+             sizes="(max-width:760px) 92vw, 46vw" src="images/nest-eggs.webp">
+        <figcaption>The clutch, uncovered. From here the eggs are counted, lifted and carried to the hatchery the same night.</figcaption>
+      </figure>
+    </div>
+    <figure class="shotwide rv" style="margin-top:40px">
+      <img alt="The hatchery: a netted enclosure of sand marked into a numbered grid, each square a relocated nest"
+           loading="lazy" decoding="async" srcset="images/hatchery-sm.webp 1x, images/hatchery.webp 2x" sizes="(max-width:1180px) 92vw, 1100px" src="images/hatchery.webp">
+      <figcaption>The hatchery. Every rescued clutch is reburied in its own numbered square and left to incubate under netting, safe from poachers, dogs and birds.</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="filmband"><div class="film">
+    <video src="release-run.mp4" poster="images/poster-release.webp"
+           autoplay muted loop playsinline preload="none"
+           aria-label="Dozens of hatchlings crossing the sand towards the sea"></video>
+  </div></section>
+</section>
+
+<!-- ===================== TURTLES ===================== -->
+<section class="page" id="p-turtles">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">The turtles</span>
+    <h1 class="h-lg" style="margin-top:12px">The turtles of this coast</h1>
+  </div></div>
+
+  <section class="band band-deep"><div class="wrap">
+    <div class="species">
+      <!-- >>> EDIT — confirm these species and status with him -->
+      <article class="sp rv" id="sp-olive">
+        <div class="shot"><img alt="Olive ridley turtle swimming above a reef"
+             loading="lazy" decoding="async" srcset="images/sp-olive-sm.webp 1x, images/sp-olive.webp 2x" sizes="(max-width:560px) 92vw, 400px" src="images/sp-olive.webp"></div>
+        <div class="info">
+          <h4>Olive ridley</h4><span class="sci">Lepidochelys olivacea</span>
+          <span class="tag vu">Vulnerable</span>
+          <p class="muted" style="font-size:.88rem">The most common nester here. Small, olive-grey, and famous for arribadas, mass synchronised nestings where thousands come ashore together.</p>
+        </div>
+      </article>
+
+      <article class="sp rv" id="sp-green">
+        <div class="shot"><img alt="Green turtle swimming above a coral reef"
+             loading="lazy" decoding="async" srcset="images/sp-green-sm.webp 1x, images/sp-green.webp 2x" sizes="(max-width:560px) 92vw, 400px" src="images/sp-green.webp"></div>
+        <div class="info">
+          <h4>Green turtle</h4><span class="sci">Chelonia mydas</span>
+          <span class="tag en">Endangered</span>
+          <p class="muted" style="font-size:.88rem">The Pacific population is dark enough to be called black turtle. Adults graze seagrass and algae, the only largely plant-eating sea turtle.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="filmtall rv">
+      <video src="first-crawl.mp4" poster="images/poster-crawl.webp"
+        autoplay muted loop playsinline preload="none"
+        aria-label="Two hatchlings crawling across the sand"></video>
+    </div>
+  </div></section>
+
+  <section class="band band-mid"><div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">Nesting season</span>
+      <h2 class="h-lg">When they come ashore</h2>
+      <p class="muted" style="max-width:52ch">Nesting activity through the year. Taller bars mean more nests recorded.</p>
+    </div>
+    <!-- >>> EDIT — set data-v to his real monthly activity, 0 to 100 -->
+    <div class="season rv" id="season">
+      <div class="mo"><div class="bar"><div class="fill" data-v="12"></div></div><small>Jan</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="8"></div></div><small>Feb</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="6"></div></div><small>Mar</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="10"></div></div><small>Apr</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="22"></div></div><small>May</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="40"></div></div><small>Jun</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="62"></div></div><small>Jul</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="84"></div></div><small>Aug</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="100"></div></div><small>Sep</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="92"></div></div><small>Oct</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="58"></div></div><small>Nov</small></div>
+      <div class="mo"><div class="bar"><div class="fill" data-v="26"></div></div><small>Dec</small></div>
+    </div>
+  </div></section>
+</section>
+
+<!-- ===================== GET INVOLVED ===================== -->
+<section class="page" id="p-involved">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">Get involved</span>
+    <h1 class="h-lg" style="margin-top:12px">Come and walk the beach</h1>
+  </div></div>
+
+  <section class="band band-deep"><div class="wrap">
+    <div class="volunteer">
+      <div class="rv" style="display:grid;gap:16px;justify-items:start">
+        <figure class="shotwide">
+          <img alt="Volunteers reburying rescued turtle eggs in the hatchery"
+               loading="lazy" decoding="async" srcset="images/vol-wide-sm.webp 1x, images/vol-wide.webp 2x" sizes="(max-width:1024px) 92vw, 520px" src="images/vol-wide.webp">
+          <figcaption>Volunteers reburying rescued eggs in the hatchery.</figcaption>
+        </figure>
+        <span class="eyebrow">Volunteer with us</span>
+        <svg class="squiggle" viewBox="0 0 54 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5c4-5 9-5 13 0s9 5 13 0 9-5 13 0 9 5 13 0"/></svg>
+        <h2 class="h-lg">Stay a few days,<br>or stay the season.</h2>
+        <p class="lede" style="max-width:44ch">Volunteers stay in accommodation at the project itself and work alongside the team, for anything from a few days to several weeks. You are not watching from the sidelines. You take part in every stage of the work, from the moment a female comes ashore to the morning her hatchlings reach the water.</p>
+        <p class="muted" style="max-width:44ch;font-size:.92rem">No experience is needed and no qualifications are required. What matters is turning up, being willing to lose some sleep, and following the protocols that keep the turtles safe. Most people arrive knowing nothing about sea turtles and leave able to run a patrol sector on their own.</p>
+        <a href="#contact" data-go="contact" class="btn btn-solid">Ask about volunteering <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+      </div>
+
+      <div class="rv">
+        <div class="tiles" style="grid-template-columns:1fr;gap:16px">
+          <div class="tile"><h4>What you will do</h4><p>Night patrols along the monitored beach, recording nesting females and finding new nests. Collecting eggs and reburying them in the hatchery before poachers reach them. Daily hatchery checks and nest logging. Dawn releases. Data entry, beach maintenance and equipment care between shifts.</p></div>
+          <div class="tile"><h4>How long to come for</h4><p>A few days gives you a real feel for the work. A week or more and you become part of the team, trusted with your own sector. Longer stays across the season are welcome and are the most useful of all.</p></div>
+          <div class="tile"><h4>Staying on site</h4><p>There is accommodation at the project, so volunteers live where the work happens. No commute in the dark, and you are there when something needs doing at three in the morning.</p></div>
+          <div class="tile"><h4>What to expect</h4><p>Early starts, late nights and hot afternoons. Long stretches of quiet walking, punctuated by the moments that make it worth it. Bring a headlamp with a red filter, closed shoes and a refillable water bottle.</p></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band band-mid"><div class="wrap split">
+    <div class="rv">
+      <h3 class="h-lg" style="font-size:1.5rem;margin-bottom:18px">Other ways to help</h3>
+      <div class="tiles" style="grid-template-columns:1fr;gap:16px">
+        <div class="tile"><h4>Join a single night patrol</h4><p>Staying nearby and want one night rather than a stay? Walk a sector with the team. Four to six hours, mostly in the dark, on soft sand.</p></div>
+        <div class="tile"><h4>Bring a school or group</h4><p>Dawn releases and talks for school groups and visitors, arranged in advance around the season.</p></div>
+      </div>
+    </div>
+    <div class="rv">
+      <h3 class="h-lg" style="font-size:1.5rem;margin-bottom:18px">Sign up</h3>
+      <form class="form" data-form>
+        <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" required></div>
+        <div class="field"><label for="v-mail">Email</label><input id="v-mail" name="email" type="email" required></div>
+        <div class="field"><label for="v-how">What interests you</label>
+          <select id="v-how" name="interest">
+            <option>Night patrol</option><option>Hatchery help</option>
+            <option>Stay and volunteer</option><option>School or group visit</option>
+          </select></div>
+        <div class="field"><label for="v-when">When are you here</label><input id="v-when" name="dates" placeholder="Rough dates are fine"></div>
+        <button class="btn btn-solid" type="submit">Send my details <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></button>
+        <div class="ok">Thanks. Your details are on their way and someone will reply within a few days.</div>
+      </form>
+    </div>
+  </div></section>
+</section>
+
+<!-- ==================== INTERACTIVE DATA ==================== -->
+<section class="page" id="p-data">
+  <div class="data-hero">
+    <!-- decorative only: drifting current bands and a shaft of light -->
+    <div class="dh-beam" aria-hidden="true"></div>
+    <svg class="dh-art" viewBox="0 0 2400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="dhFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="38%" stop-color="#fff" stop-opacity=".7"/>
+          <stop offset="100%" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="dhMask"><rect width="2400" height="420" fill="url(#dhFade)"/></mask>
+        <path id="dhWave" d="M0 210 C 150 150 300 150 450 210 S 750 270 900 210 S 1200 150 1350 210 S 1650 270 1800 210 S 2100 150 2250 210 S 2550 270 2700 210"/>
+      </defs>
+      <g mask="url(#dhMask)">
+        <g class="dh-band dh-b1"><use href="#dhWave"/><use href="#dhWave" x="-1200"/></g>
+        <g class="dh-band dh-b2"><use href="#dhWave"/><use href="#dhWave" x="-1200"/></g>
+        <g class="dh-band dh-b3"><use href="#dhWave"/><use href="#dhWave" x="-1200"/></g>
+        <g class="dh-band dh-b4"><use href="#dhWave"/><use href="#dhWave" x="-1200"/></g>
+      </g>
+    </svg>
+
+    <div class="wrap dh-inner">
+      <span class="eyebrow dh-eyebrow">The record</span>
+      <h1 class="h-xl dh-title">Interactive Data</h1>
+      <p class="lede dh-lede">Eight nesting seasons of patrol notebooks, turned into something you can explore for yourself.</p>
+      <span class="livetag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 5-6"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg> Interactive charts</span>
+    </div>
+
+    <div class="dh-cue" aria-hidden="true"><span></span></div>
+  </div>
+
+  <section class="band band-mid" id="record-full" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="center rv">
+        <p class="muted" style="max-width:56ch">These charts respond to you. Switch between species, change what is being measured, and choose which seasons to compare. Tap or hover any point on a chart to see the exact figure behind it.</p>
+      </div>
+    </div>
+    <div class="dashwrap">
+      <iframe class="dashframe" data-src="dashboard.html" title="Nesting record charts"
+              scrolling="no"></iframe>
+      <div class="dashfall" hidden>
+        <p>The charts are not loading inside this page.</p>
+        <p><a href="dashboard.html">Open the charts on their own page</a></p>
+      </div>
+      <p class="dashlink"><a href="dashboard.html">Open the charts on their own page</a></p>
+      <noscript><p class="wrap muted">The charts need JavaScript.</p></noscript>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== NEWS ===================== -->
+<section class="page" id="p-news">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">News</span>
+    <h1 class="h-lg" style="margin-top:12px">From the beach</h1>
+  </div></div>
+  <section class="band band-deep"><div class="wrap">
+    <div class="feedwrap">
+      <div class="feedcol rv">
+        <p class="lede" style="max-width:40ch;margin-bottom:20px">Updates come straight from the project's Facebook page, so whatever is posted there appears here automatically. Nothing to keep in two places.</p>
+        <a href="https://www.facebook.com/tortugasdeisladamas/" target="_blank" rel="noopener" class="btn btn-solid">Open on Facebook <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+        <p class="note" style="margin-top:22px">If the feed below stays blank, an ad blocker or private-browsing mode is blocking Facebook. The button above always works.</p>
+      </div>
+
+      <div class="feedbox rv">
+        <iframe
+          title="Damas Tortugas on Facebook"
+          src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ftortugasdeisladamas&amp;tabs=timeline&amp;width=500&amp;height=760&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false&amp;lazy=true"
+          width="500" height="760" style="border:none;overflow:hidden" scrolling="no"
+          frameborder="0" allowfullscreen="true" loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+      </div>
+    </div>
+  </div></section>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="page" id="p-contact">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1 class="h-lg" style="margin-top:12px">Get in touch</h1>
+  </div></div>
+  <section class="band band-deep"><div class="wrap split">
+    <div class="rv">
+      <form class="form" data-form>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" required></div>
+        <div class="field"><label for="c-mail">Email</label><input id="c-mail" name="email" type="email" required></div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+        <button class="btn btn-solid" type="submit">Send message <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></button>
+        <div class="ok">Thanks, your message has been sent.</div>
+      </form>
+    </div>
+    <div class="tiles rv" style="grid-template-columns:1fr">
+      <!-- >>> EDIT — his real contact details -->
+      <div class="tile"><h4>Phone &amp; WhatsApp</h4>
+        <p><a href="tel:+50687778880" style="color:var(--cyan)">+506 8777 8880</a><br>
+        <a href="https://wa.me/50687778880" target="_blank" rel="noopener" style="color:var(--cyan)">Message on WhatsApp</a></p></div>
+      <div class="tile"><h4>Follow the project</h4>
+        <p><a href="https://www.instagram.com/protortuga_damas/" target="_blank" rel="noopener" style="color:var(--cyan)">Instagram: @protortuga_damas</a><br>
+        <a href="https://www.facebook.com/tortugasdeisladamas/" target="_blank" rel="noopener" style="color:var(--cyan)">Facebook page</a></p></div>
+      <div class="tile"><h4>Email</h4><p>Not set up yet &mdash; add his address here.</p></div>
+      <div class="tile"><h4>Where we are</h4><p>Damas, Quepos, Puntarenas Province, Costa Rica. Nesting beach locations are shared only with volunteers, to protect the nests.</p></div>
+      <div class="tile"><h4>Press &amp; research</h4><p>For interviews, data requests or collaboration, use the form and mark it for research.</p></div>
+    </div>
+  </div></section>
+</section>
+
+<!-- ===================== DONATE ===================== -->
+<section class="page" id="p-donate">
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow">Donate</span>
+    <h1 class="h-lg" style="margin-top:12px">Fund a season of patrols</h1>
+  </div></div>
+  <section class="band band-deep"><div class="wrap split">
+    <div class="rv">
+      <p class="lede" style="max-width:46ch;margin-bottom:26px">Donations cover patrol equipment, hatchery materials and fuel. Choose an amount, or enter your own.</p>
+      <div class="amounts" id="amounts">
+        <button class="amt" data-amt="25">$25</button>
+        <button class="amt on" data-amt="50">$50</button>
+        <button class="amt" data-amt="100">$100</button>
+        <button class="amt" data-amt="250">$250</button>
+        <button class="amt" data-amt="">Other</button>
+      </div>
+      <div class="field" style="max-width:220px;margin-top:20px">
+        <label for="amt-custom">Amount in US dollars</label>
+        <input id="amt-custom" type="number" min="1" value="50">
+      </div>
+      <p class="note" style="margin-top:22px">This button is not connected to a payment provider yet. See the setup notes for how to link it to Stripe, PayPal or Donorbox.</p>
+      <a href="#donate" class="btn btn-solid" style="margin-top:16px">Continue <svg class="arw" width="15" height="15"><use href="#i-arw"/></svg></a>
+    </div>
+    <div class="tiles rv" style="grid-template-columns:1fr">
+      <div class="tile"><h4>$25</h4><p>Headlamps and batteries for a patrol team for a month.</p></div>
+      <div class="tile"><h4>$50</h4><p>Mesh, stakes and tags to set up and monitor several hatchery nests.</p></div>
+      <div class="tile"><h4>$100</h4><p>Fuel and transport for a season sector, so no beach goes unwalked.</p></div>
+      <div class="tile"><h4>$250</h4><p>Equipment for a patrol sector across a full season.</p></div>
+    </div>
+  </div></section>
+</section>
+
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Videos">
+  <div class="lb-stage">
+    <button class="lb-close" id="lbClose" aria-label="Close">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <video id="lbVideo" controls autoplay muted loop playsinline></video>
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#home" data-go="home" class="mark">
+        <svg><use href="#i-turtle"/></svg>
+        <span class="mark-txt"><strong>DAMAS</strong><span>TORTUGAS</span></span>
+      </a>
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:10px">Stay connected</span>
+        <p class="muted" style="font-size:.88rem;margin-bottom:16px">Join our community and get the latest updates from the ocean.</p>
+        <form class="sub" data-form>
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="ok" style="margin-top:12px">You're on the list.</div>
+      </div>
+      <div class="socials">
+        <!-- >>> EDIT — his real social links -->
+        <a href="https://www.instagram.com/protortuga_damas/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="19" height="19"><use href="#i-ig"/></svg></a>
+        <a href="https://www.facebook.com/tortugasdeisladamas/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="19" height="19"><use href="#i-fb"/></svg></a>
+        <a href="https://wa.me/50687778880" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="19" height="19"><use href="#i-wa"/></svg></a>
+        <a href="#contact" data-go="contact" aria-label="Email"><svg width="19" height="19"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr"></span> Damas Tortugas. All rights reserved.</span>
+      <span>·</span><span class="buildtag">build 29</span>
+      <span>·</span><a href="#contact" data-go="contact">Privacy policy</a>
+      <span>·</span><a href="#contact" data-go="contact">Terms of use</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- ambient light rays + particles ---------- */
+  var rays = document.getElementById('rays');
+  if(rays){
+    for(var i=0;i<6;i++){
+      var r=document.createElement('div');
+      r.className='ray';
+      r.style.left=(6+i*17)+'%';
+      r.style.animationDelay=(-i*1.9)+'s';
+      r.style.opacity=(0.35+Math.random()*0.4).toFixed(2);
+      rays.appendChild(r);
+    }
+  }
+  var motes=document.getElementById('motes');
+  if(motes && !reduce){
+    for(var j=0;j<34;j++){
+      var m=document.createElement('div');
+      m.className='mote';
+      var s=(1.5+Math.random()*3.5).toFixed(1);
+      m.style.width=s+'px'; m.style.height=s+'px';
+      m.style.left=(Math.random()*100)+'%';
+      m.style.animationDuration=(13+Math.random()*16).toFixed(1)+'s';
+      m.style.animationDelay=(-Math.random()*20).toFixed(1)+'s';
+      motes.appendChild(m);
+    }
+  }
+
+  /* ---------- turtle marginal scutes ---------- */
+  var marg=document.getElementById('marg');
+  if(marg){
+    for(var a=0;a<24;a++){
+      var ang=(a/24)*Math.PI*2;
+      var l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1', 300+Math.sin(ang)*112);
+      l.setAttribute('y1', 274-Math.cos(ang)*130);
+      l.setAttribute('x2', 300+Math.sin(ang)*141);
+      l.setAttribute('y2', 274-Math.cos(ang)*164);
+      marg.appendChild(l);
+    }
+  }
+
+  /* ---------- sticky header ---------- */
+  var hdr=document.getElementById('hdr');
+  function onScroll(){ hdr.classList.toggle('stuck', window.scrollY>40); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- mobile menu ---------- */
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open=menu.classList.toggle('open');
+    burger.classList.toggle('x', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  var spBtn=document.getElementById('spBtn'), spDrop=document.getElementById('spDrop');
+  spBtn.addEventListener('click', function(){
+    var open=spDrop.classList.toggle('open');
+    spBtn.setAttribute('aria-expanded', open);
+  });
+
+  /* ---------- page routing ---------- */
+  var PAGES=['home','work','turtles','data','involved','news','contact','donate'];
+  function show(name, push){
+    if(PAGES.indexOf(name)<0) name='home';
+    PAGES.forEach(function(p){
+      var el=document.getElementById('p-'+p);
+      if(el) el.classList.toggle('live', p===name);
+    });
+    document.querySelectorAll('.menu a[data-go]').forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('data-go')===name && !a.getAttribute('data-scroll'));
+    });
+    menu.classList.remove('open'); burger.classList.remove('x');
+    spDrop.classList.remove('open');
+    if(name==='data' && window.damasLoadCharts){
+      window.damasLoadCharts(document.getElementById('p-data'));
+    }
+    if(push && location.hash!=='#'+name) history.pushState(null,'','#'+name);
+    window.scrollTo({top:0, behavior: reduce?'auto':'smooth'});
+    setTimeout(scan, 60);
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('[data-go]');
+    if(!a) return;
+    e.preventDefault();
+    show(a.getAttribute('data-go'), true);
+    var sp=a.getAttribute('data-sp');
+    var to=a.getAttribute('data-scroll');
+    if(sp||to){
+      setTimeout(function(){
+        var t=document.getElementById(sp ? 'sp-'+sp : to);
+        if(t) t.scrollIntoView({block: sp?'center':'start', behavior: reduce?'auto':'smooth'});
+      }, 220);
+    }
+  });
+  window.addEventListener('popstate', function(){ show(location.hash.replace('#',''), false); });
+  if(location.hash){
+    var h=location.hash.replace('#','');
+    show(h, false);
+    if(h==='about'){
+      setTimeout(function(){
+        var t=document.getElementById('about-story');
+        if(t) t.scrollIntoView({behavior: reduce?'auto':'smooth'});
+      }, 240);
+    }
+  }
+
+  /* ---------- hero carousel ---------- */
+  var slides=[].slice.call(document.querySelectorAll('#slides .slide'));
+  var dotWrap=document.getElementById('dots'), idx=0, timer;
+  slides.forEach(function(_,k){
+    var d=document.createElement('button');
+    d.className='dot'+(k===0?' on':'');
+    d.setAttribute('aria-label','Show message '+(k+1));
+    d.addEventListener('click', function(){ go(k); restart(); });
+    dotWrap.appendChild(d);
+  });
+  var dots=[].slice.call(dotWrap.children);
+  function go(k){
+    idx=k;
+    slides.forEach(function(s,i){ s.classList.toggle('on', i===k); });
+    dots.forEach(function(d,i){ d.classList.toggle('on', i===k); });
+  }
+  function restart(){ clearInterval(timer); if(!reduce) timer=setInterval(function(){ go((idx+1)%slides.length); }, 7000); }
+  restart();
+
+  /* ---------- scroll reveal + counters + season bars ---------- */
+  function scan(){
+    document.querySelectorAll('.page.live .rv:not(.in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight-70) el.classList.add('in');
+    });
+    document.querySelectorAll('.page.live [data-count]').forEach(function(el){
+      if(el.dataset.done) return;
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight-40){ el.dataset.done='1'; count(el); }
+    });
+    document.querySelectorAll('.page.live .fill').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight-40) el.style.height=el.getAttribute('data-v')+'%';
+    });
+  }
+  function count(el){
+    var target=parseInt(el.getAttribute('data-count'),10);
+    var suffix=el.getAttribute('data-suffix')||'';
+    var prefix=el.getAttribute('data-prefix')||'';
+    if(reduce){ el.textContent=prefix+target.toLocaleString()+suffix; return; }
+    var t0=performance.now(), dur=1700;
+    function step(t){
+      var p=Math.min((t-t0)/dur,1);
+      var e=1-Math.pow(1-p,3);
+      el.textContent=prefix+Math.round(target*e).toLocaleString()+(p===1?suffix:'');
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('scroll', scan, {passive:true});
+  window.addEventListener('resize', scan);
+  scan();
+
+  /* ---------- donate amounts ---------- */
+  var amounts=document.getElementById('amounts'), custom=document.getElementById('amt-custom');
+  if(amounts){
+    amounts.addEventListener('click', function(e){
+      var b=e.target.closest('.amt'); if(!b) return;
+      [].forEach.call(amounts.children, function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var v=b.getAttribute('data-amt');
+      if(v) custom.value=v; else { custom.value=''; custom.focus(); }
+    });
+  }
+
+  /* ---------- forms ----------
+     Right now these just show a confirmation. To make them actually send:
+     1. Sign up free at formspree.io and create a form.
+     2. Add   action="https://formspree.io/f/YOURCODE" method="POST"
+        to the <form> tag, and delete the data-form attribute.        */
+  document.querySelectorAll('[data-form]').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok=f.querySelector('.ok') || f.parentNode.querySelector('.ok');
+      if(ok) ok.classList.add('show');
+      f.reset();
+    });
+  });
+
+  /* ---------- video lightbox ---------- */
+  var CLIPS=[
+    {src:'turtle-to-sea.mp4',      poster:'images/video-poster-sm.webp', label:'A hatchling reaching the sea'},
+    {src:'release-run.mp4',        poster:'images/poster-release-sm.webp', label:'A release across the sand'},
+    {src:'first-crawl.mp4',        poster:'images/poster-crawl-sm.webp', label:'Hatchlings crawling'}
+  ];
+  var lb=document.getElementById('lb'), lbv=document.getElementById('lbVideo'),
+      lbt=document.getElementById('lbThumbs'), watch=document.getElementById('watchBtn'),
+      lastFocus=null;
+
+  CLIPS.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label', c.label);
+    b.innerHTML='<img src="'+c.poster+'" alt="">';
+    b.addEventListener('click', function(){ pick(i); });
+    lbt.appendChild(b);
+  });
+
+  function pick(i){
+    lbv.src=CLIPS[i].src;
+    lbv.poster=CLIPS[i].poster;
+    lbv.play().catch(function(){});
+    [].forEach.call(lbt.children, function(b,k){ b.classList.toggle('on', k===i); });
+  }
+  function openLb(){
+    lastFocus=document.activeElement;
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+    pick(0);
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lbv.pause(); lbv.removeAttribute('src'); lbv.load();
+    document.body.style.overflow='';
+    if(lastFocus) lastFocus.focus();
+  }
+  if(watch) watch.addEventListener('click', openLb);
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && lb.classList.contains('open')) closeLb();
+  });
+
+  /* only play the film while it is actually on screen */
+  var films=document.querySelectorAll('.film video, .filmtall video');
+  if(films.length){
+    if(reduce){
+      [].forEach.call(films, function(v){ v.removeAttribute('autoplay'); v.pause(); });
+    } else if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ e.target.play().catch(function(){}); }
+          else { e.target.pause(); }
+        });
+      },{threshold:.2});
+      [].forEach.call(films, function(v){ io.observe(v); });
+    }
+  }
+
+  /* ---------- pointer tilt on cards, and a drifting backdrop ---------- */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var TILTABLE = '.card,.sp,.tile,.stat,.pairshots figure,.shotwide,.filmtall,.give-card,.recstat';
+  var tiltEls = [].slice.call(document.querySelectorAll(TILTABLE));
+  tiltEls.forEach(function(el){ el.classList.add('tilt'); });
+
+  if(fine && !reduce){
+    var MAX = 7;                     /* degrees; shallow enough to stay readable */
+    document.addEventListener('pointermove', function(e){
+      var el = e.target.closest ? e.target.closest('.tilt') : null;
+      if(!el) return;
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      el.classList.add('tracking');
+      el.style.setProperty('--roty', ((px - .5) *  MAX * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--rx',   ((.5 - py) *  MAX * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    }, {passive:true});
+
+    document.addEventListener('pointerleave', function(e){
+      var el = e.target.closest ? e.target.closest('.tilt') : null;
+      if(!el) return;
+      el.classList.remove('tracking');
+      el.style.setProperty('--roty','0deg');
+      el.style.setProperty('--rx','0deg');
+    }, true);
+  }
+
+  /* ---------- scroll choreography ----------
+     Every card responds to where it sits on screen: it tips back as it rises,
+     drifts at a slightly different rate to the page, and settles to flat and
+     full size as it crosses the middle. Runs on every device, since it needs
+     no cursor. */
+  if(!reduce){
+    var visible = [];
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var i = visible.indexOf(en.target);
+        if(en.isIntersecting){ if(i < 0) visible.push(en.target); }
+        else if(i > -1){
+          visible.splice(i,1);
+          en.target.style.setProperty('--sx','0deg');
+          en.target.style.setProperty('--sy','0px');
+          en.target.style.setProperty('--ss','1');
+          en.target.style.setProperty('--sw','0deg');
+        }
+      });
+    }, {threshold:0, rootMargin:'20% 0px 20% 0px'});
+    tiltEls.forEach(function(el, i){
+      /* alternate which way each card swings, based on its position in a row */
+      var p = el.parentNode;
+      el.__side = (p && [].indexOf.call(p.children, el) % 2 === 0) ? 1 : -1;
+      io.observe(el);
+    });
+
+    var TIP = 12.5;    /* degrees of lean at the top and bottom of the screen */
+    var DRIFT = 33;    /* pixels of parallax against the page */
+    var SHRINK = .065; /* how much smaller a card is at the edges */
+    var SWING = 1.6;   /* a little sideways rotation, so it is not purely vertical */
+
+    var raf = false;
+    function lean(){
+      raf = false;
+      var mid = window.innerHeight / 2;
+      for(var i = 0; i < visible.length; i++){
+        var el = visible[i];
+        var r = el.getBoundingClientRect();
+        var d = ((r.top + r.height / 2) - mid) / mid;   /* -1 top, 0 middle, +1 bottom */
+        if(d < -1.4 || d > 1.4) continue;
+        d = Math.max(-1, Math.min(1, d));
+        var e = d * (2 - Math.abs(d));                  /* ease the extremes */
+        el.style.setProperty('--sx', (-e * TIP).toFixed(2) + 'deg');
+        el.style.setProperty('--sy', (e * DRIFT).toFixed(1) + 'px');
+        el.style.setProperty('--ss', (1 - Math.abs(e) * SHRINK).toFixed(3));
+        /* cards in a row swing in opposite directions, which reads as depth */
+        el.style.setProperty('--sw', (e * SWING * (el.__side || 1)).toFixed(2) + 'deg');
+      }
+    }
+    window.addEventListener('scroll', function(){
+      if(raf) return; raf = true; requestAnimationFrame(lean);
+    }, {passive:true});
+    window.addEventListener('resize', lean, {passive:true});
+    lean();
+  }
+
+  if(!reduce){
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        document.body.style.setProperty('--par', (window.scrollY * 0.045).toFixed(1) + 'px');
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var frames = [].slice.call(document.querySelectorAll('.dashframe'));
+  if(!frames.length) return;
+
+  /* each frame reports its own height, so match the sender to the frame */
+  window.addEventListener('message', function(e){
+    var h = e.data && e.data.damasChartHeight;
+    if(!(h && h > 300)) return;
+    frames.forEach(function(f){
+      if(f.contentWindow === e.source){ f.style.height = h + 'px'; f.dataset.heard = '1'; }
+    });
+  });
+
+  function load(f){
+    if(f.dataset.started) return;
+    f.dataset.started = '1';
+    f.src = window.DAMAS_DASH_HTML
+      ? URL.createObjectURL(new Blob([window.DAMAS_DASH_HTML], {type:'text/html'}))
+      : f.getAttribute('data-src');
+    /* if the frame never reports back, say so instead of leaving a blank band */
+    setTimeout(function(){
+      if(f.dataset.heard) return;
+      var fall = f.parentNode.querySelector('.dashfall');
+      if(fall) fall.hidden = false;
+      f.style.minHeight = '0px';
+      f.style.height = '0px';
+    }, 12000);
+  }
+
+  /* a chart sized inside a hidden page comes out zero wide, so nothing loads
+     until it is actually on screen. Visitors who never scroll this far, or never
+     open the data tab, never download it at all. */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ load(en.target); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'400px'});
+    frames.forEach(function(f){ io.observe(f); });
+  } else {
+    frames.forEach(load);
+  }
+
+  window.damasLoadCharts = function(scope){
+    var list = scope ? [].slice.call(scope.querySelectorAll('.dashframe')) : frames;
+    list.forEach(load);
+  };
+})();
+</script>
+<script src="es.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
