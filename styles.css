@@ -34,6 +34,10 @@
 
   --pad:clamp(20px,5vw,80px);
   --maxw:1180px;
+  /* the nav needs more room than the text column: eight links, a donate
+     button and the language switch never fit inside 1180px, and the
+     Spanish labels are longer again */
+  --navmaxw:1520px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -143,7 +147,7 @@ header.stuck{
   backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
   box-shadow:0 1px 0 var(--glass-edge);
 }
-.navbar{display:flex;align-items:center;gap:28px;height:84px}
+.navbar{display:flex;align-items:center;gap:clamp(14px,1.3vw,24px);height:84px;max-width:var(--navmaxw)}
 .mark{order:1;display:flex;align-items:center;gap:12px;flex-shrink:0}
 .mark svg{width:42px;height:42px;color:var(--cyan)}
 .mark-txt strong{
@@ -154,11 +158,13 @@ header.stuck{
   display:block;font-size:.58rem;letter-spacing:.24em;color:var(--cyan);margin-top:4px;
 }
 
-.menu{order:2;display:flex;align-items:center;gap:26px;margin-left:auto}
-.menu>li{position:relative}
+.menu{order:2;display:flex;align-items:center;gap:clamp(13px,1.15vw,18px);margin-left:auto;list-style:none}
+.menu>li{position:relative;flex:0 0 auto}
 .menu a,.menu button.top{
-  font-size:.73rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  font-size:clamp(.65rem,.30vw + .35rem,.69rem);font-weight:500;
+  letter-spacing:clamp(.07em,.12vw,.10em);text-transform:uppercase;
   display:flex;align-items:center;gap:6px;padding:8px 0;color:#dbeef3;
+  white-space:nowrap;
   transition:color .22s;
 }
 .menu a:hover,.menu button.top:hover{color:var(--cyan)}
@@ -169,7 +175,7 @@ header.stuck{
 .menu>li>a{position:relative}
 
 .drop{
-  position:absolute;top:calc(100% + 12px);left:-18px;min-width:220px;
+  position:absolute;top:calc(100% + 12px);left:-18px;min-width:220px;list-style:none;
   background:rgba(6,35,56,.82);
   backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
   border:1px solid var(--glass-edge);border-radius:18px;padding:8px;
@@ -184,8 +190,8 @@ header.stuck{
 .give{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--cyan);color:#03202b;font-weight:600;
-  padding:12px 22px;border-radius:999px;
-  font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:12px clamp(13px,1.1vw,18px);border-radius:999px;
+  font-size:clamp(.65rem,.30vw + .35rem,.69rem);letter-spacing:.1em;text-transform:uppercase;
   transition:transform .25s,box-shadow .25s;
 }
 .give:hover{transform:translateY(-2px);box-shadow:0 10px 26px -10px var(--cyan)}
@@ -713,11 +719,6 @@ footer{background:rgba(0,17,39,.55);backdrop-filter:var(--glass-blur);-webkit-ba
 }
 
 /* ---------- responsive ---------- */
-@media(max-width:1180px) and (min-width:1025px){
-  .menu{gap:18px}
-  .menu a,.menu button.top{font-size:.68rem;letter-spacing:.1em}
-  .give{padding:11px 17px}
-}
 @media(max-width:1080px){
   .hero{min-height:auto;padding:126px 0 64px}
   .hero-grid{grid-template-columns:1fr;gap:10px;min-height:min(58vh,440px)}
@@ -736,8 +737,10 @@ footer{background:rgba(0,17,39,.55);backdrop-filter:var(--glass-blur);-webkit-ba
   .split{grid-template-columns:1fr}
   .species,.tiles{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:1024px){
-  .hero{padding-top:112px}
+/* In Spanish the row of links measures about 1180px, which a viewport only
+   has room for from roughly 1400px up, so the burger takes over below that
+   rather than at 1024px. */
+@media(max-width:1400px){
   .burger{display:block;margin-left:10px}
   .langswitch{margin-left:auto}
   .menu{
@@ -753,10 +756,18 @@ footer{background:rgba(0,17,39,.55);backdrop-filter:var(--glass-blur);-webkit-ba
     transition:max-height .4s,padding .4s,visibility 0s;
   }
   .menu>li{border-bottom:1px solid var(--line)}
-  .menu a,.menu button.top{padding:15px 0;font-size:.82rem}
-  .drop{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;padding:0 0 10px 16px;display:none}
+  .menu a,.menu button.top{padding:15px 0;font-size:.82rem;letter-spacing:.11em;white-space:normal}
+  .drop{
+    position:static;opacity:1;visibility:visible;transform:none;
+    background:none;border:none;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    padding:0 0 10px 16px;display:none;
+  }
   .drop.open{display:block}
   .give{margin:18px 0 0;justify-content:center}
+}
+@media(max-width:1024px){
+  .hero{padding-top:112px}
   .pillars{grid-template-columns:1fr 1fr;gap:36px 0}
   .pillar+.pillar::before{display:none}
   .statgrid{grid-template-columns:1fr 1fr;gap:26px 0}
