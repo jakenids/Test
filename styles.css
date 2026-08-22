@@ -539,10 +539,17 @@ header.stuck{
   border:1px solid var(--glass-edge);border-radius:20px;overflow:hidden;
   box-shadow:var(--glass-shadow);background:#fff;width:100%;max-width:500px;min-height:400px;
 }
-.feedbox iframe{display:block;width:100%;border:0}
+/* the timeline is taller than the box it sits in, so the box has to be
+   scrollable -- with scrolling="no" the rest of the feed was simply
+   unreachable. An explicit height keeps the panel from collapsing before
+   Facebook has answered. */
+.feedbox iframe{display:block;width:100%;height:760px;border:0}
 @media(max-width:1024px){
   .feedwrap{grid-template-columns:minmax(0,1fr);gap:30px;justify-items:center}
   .feedcol{justify-items:center;text-align:center}
+  /* a full-height panel would swallow the screen: a swipe meant for the page
+     would land in the feed instead. Shorter, so there is page either side. */
+  .feedbox iframe{height:min(760px,62vh)}
 }
 /* news */
 .posts{display:grid;gap:0}
